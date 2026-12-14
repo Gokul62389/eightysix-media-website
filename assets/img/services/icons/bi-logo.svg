@@ -1,0 +1,44 @@
+<svg width="33" height="33" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="33" height="33" fill="#DADADA" fill-opacity="0.3"/>
+<g id="Branding &#38; Identity">
+<rect width="1920" height="6103" transform="translate(-1321 -1605)" fill="white"/>
+<g id="Frame 220">
+<g id="Frame 171">
+<g id="Frame 170">
+<g id="icon/Logo Design &#38; Variants">
+<g id="icon" clip-path="url(#clip0_1026_843)">
+<g id="Layer 1">
+<g id="Group">
+<path id="Vector" d="M8.2377 33C12.7797 33 16.4617 29.318 16.4617 24.776C16.4617 20.234 12.7797 16.5519 8.2377 16.5519C3.69569 16.5519 0.0136719 20.234 0.0136719 24.776C0.0136719 29.318 3.69569 33 8.2377 33Z" fill="url(#paint0_linear_1026_843)"/>
+<path id="Vector_2" d="M32.9096 16.5519H16.4629V32.9986H32.9096V16.5519Z" fill="url(#paint1_linear_1026_843)"/>
+<path id="Vector_3" d="M16.463 8.32726L8.23828 0.102554L0.0135748 8.32726L8.23828 16.552L16.463 8.32726Z" fill="url(#paint2_linear_1026_843)"/>
+<path id="Vector_4" d="M24.7133 16.5405C20.1531 16.5405 16.4434 12.83 16.4434 8.26989C16.4434 3.70978 20.1531 0 24.7133 0C29.2734 0 32.9835 3.70981 32.9835 8.26989C32.9835 12.83 29.2734 16.5405 24.7133 16.5405ZM24.7133 1.00005C20.7046 1.00005 17.4434 4.26128 17.4434 8.26992C17.4434 12.2786 20.7046 15.5404 24.7133 15.5404C28.7219 15.5404 31.9834 12.2792 31.9834 8.26992C31.9834 4.26064 28.7219 1.00005 24.7133 1.00005Z" fill="white"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_1026_843" x1="13.7155" y1="18.6736" x2="3.06908" y2="30.534" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFCDBA"/>
+<stop offset="0.5" stop-color="#FF4E00"/>
+<stop offset="1" stop-color="#DA1A00"/>
+</linearGradient>
+<linearGradient id="paint1_linear_1026_843" x1="32.6623" y1="16.7059" x2="16.6928" y2="32.8622" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFCDBA"/>
+<stop offset="0.5" stop-color="#FF4E00"/>
+<stop offset="1" stop-color="#DA1A00"/>
+</linearGradient>
+<linearGradient id="paint2_linear_1026_843" x1="12.088" y1="4.10647" x2="4.33667" y2="12.6049" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFCDBA"/>
+<stop offset="0.5" stop-color="#FF4E00"/>
+<stop offset="1" stop-color="#DA1A00"/>
+</linearGradient>
+<clipPath id="clip0_1026_843">
+<rect width="32.9708" height="33" fill="white" transform="translate(0.0136719)"/>
+</clipPath>
+</defs>
+</svg>

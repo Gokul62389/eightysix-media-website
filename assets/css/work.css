@@ -1,0 +1,151 @@
+/* Work index + case study pages */
+
+/* ---------- shared bits ---------- */
+.eyebrow-x { font: 700 14px/1.2 var(--text); letter-spacing: 2.5px; text-transform: uppercase; }
+.work-title { font: 700 clamp(22px, 1.46vw, 28px)/1.25 var(--text); letter-spacing: -0.3px; }
+
+/* ---------- Work index ---------- */
+.work-hero { background: var(--char); padding-top: clamp(80px, 7.1vw, 136px); }
+.work-hero__inner {
+  background: #3a0700; min-height: clamp(520px, 56vw, 1076px);
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+  padding: 0 clamp(20px, 18vw, 346px) clamp(64px, 8.85vw, 170px) clamp(20px, 5.2vw, 100px);
+}
+.work-hero__inner { position: relative; overflow: hidden; isolation: isolate; }
+.work-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+/* darken toward the bottom so the headline stays readable over the showreel */
+.work-hero__inner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.85) 100%); }
+.work-hero__inner .eyebrow { color: var(--white); }
+.work-hero__inner .h2 { max-width: 1474px; }
+
+.work-list { background: var(--char); color: var(--white); padding-block: 80px; }
+.work-list .wrap { display: flex; flex-direction: column; gap: 48px; }
+.work-cats { display: flex; flex-direction: column; gap: 24px; }
+.work-cats .chips { gap: 8px 12px; justify-content: space-between; }
+.work-cats .chip { font: 500 16px/1.2 var(--display); padding: 13px 17px; color: var(--white); box-shadow: inset 0 0 0 1px var(--white); }
+.work-cats .chip:hover { background: rgba(255,255,255,.08); }
+.work-cats .chip[aria-pressed="true"] { background: var(--grad); box-shadow: inset 0 0 0 1px var(--white); }
+
+/* Figma: featured row 1095 + 545 (Grubz centred vertically), then three equal cards; flex-wrap so filtering reflows */
+.work-grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 40px; }
+.work-card { display: flex; flex-direction: column; gap: 52px; flex: 1 1 calc((100% - 80px) / 3); min-width: 0; }
+.work-card .media { border-radius: 30px; height: 400px; background: #222; }
+.work-card__txt { display: flex; flex-direction: column; gap: 16px; }
+/* out of flow so the card keeps Figma's height */
+.work-card--soon .work-card__txt { position: relative; }
+.work-card__soon { position: absolute; top: calc(100% + 12px); left: 0; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); }
+/* featured cards: image fills the card, text over a bottom fade */
+.work-card--feature { flex: 1095 1 calc((100% - 40px) * 1095 / 1640); position: relative; height: clamp(400px, 39.95vw, 767px); align-self: center; justify-content: flex-end; padding: 40px; border-radius: 30px; overflow: hidden; gap: 0; }
+.work-card--feature:nth-child(2) { flex: 545 1 calc((100% - 40px) * 545 / 1640); height: clamp(420px, 41.8vw, 802px); }
+.work-card--feature .media { position: absolute; inset: 0; height: auto; border-radius: 0; }
+.work-card--feature .media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, #000 100%); }
+.work-card--feature .work-card__txt { position: relative; }
+.work-card[hidden] { display: none; }
+
+.trusted { padding-block: 80px; display: flex; flex-direction: column; align-items: center; gap: 66px; }
+.trusted .h2 { text-align: center; }
+.trusted__rows { width: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 33px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 23px, #000 99px, #000 calc(100% - 99px), transparent calc(100% - 23px));
+          mask-image: linear-gradient(90deg, transparent 23px, #000 99px, #000 calc(100% - 99px), transparent calc(100% - 23px)); }
+.trusted__row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.trusted__row img { width: clamp(88px, 7.8vw, 150px); aspect-ratio: 1; object-fit: cover; mix-blend-mode: multiply; }
+/* marquee (set up by work.js): each row holds its logos twice and slides by half its width for a seamless loop */
+.trusted__row.is-marquee { flex-wrap: nowrap; justify-content: flex-start; gap: 0; width: max-content; animation: trusted-slide var(--dur, 75s) linear infinite; }
+.trusted__row.is-marquee:nth-child(2) { animation-direction: reverse; }
+.trusted__row.is-marquee img { margin-right: clamp(40px, 5vw, 96px); transition: transform 500ms var(--ease); }
+.trusted__row.is-marquee img:hover { transform: translateY(-6px) scale(1.08); }
+@keyframes trusted-slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .trusted__row.is-marquee { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } }
+
+.touch { padding-block: 80px; }
+.touch__box { background: var(--ink); color: var(--white); border-radius: 30px; padding: 48px; display: grid; grid-template-columns: 668fr 757fr; gap: clamp(40px, 8.3vw, 159px); align-items: center; }
+.touch__img { position: relative; border-radius: 30px; overflow: hidden; height: clamp(360px, 42.7vw, 820px); display: grid; place-items: center; }
+.touch__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.touch__form { display: flex; flex-direction: column; gap: clamp(48px, 5.8vw, 112px); }
+.touch__fields { display: flex; flex-direction: column; gap: 32px; }
+.touch__fields legend { font-size: 22px; line-height: 1.5; margin-bottom: 32px; padding: 0; }
+.touch fieldset { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.touch input { grid-column: span 1; height: 60px; border-radius: 30px; border: 0; background: #1e1e1e; color: var(--white); padding: 0 30px; font-size: 18px; outline: 0; }
+.touch input.full { grid-column: 1 / -1; }
+.touch input::placeholder { color: #757575; }
+.touch input:focus-visible { box-shadow: inset 0 0 0 1px var(--orange); }
+.touch .btn { align-self: flex-start; }
+.touch__done { font-size: 18px; color: rgba(255,255,255,.75); }
+
+/* ---------- case study ---------- */
+.cs { display: flex; flex-direction: column; gap: clamp(48px, 4.2vw, 80px); }
+.cs-hero { position: relative; height: min(100svh, 56.25vw); min-height: 520px; overflow: hidden; color: var(--white); }
+.cs-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cs-hero__txt { position: absolute; left: 0; bottom: clamp(24px, 2.1vw, 41px); width: min(869px, 100%); padding: 62px var(--gx) 57px; display: flex; flex-direction: column; gap: 13px; isolation: isolate; }
+.cs-hero__txt::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #1e1e1e; filter: blur(50px); opacity: .9; }
+/* Figma: Nunito Sans Regular 48, line-height normal, 601 wide */
+.cs-hero h1 { font: 400 clamp(32px, 2.5vw, 48px)/1.364 var(--text); max-width: 601px; }
+.cs-hero--scrim::before { content: ""; position: absolute; inset: 0 0 auto; height: 320px; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,.6), transparent); pointer-events: none; }
+.cs-hero__scroll { font-size: 14px; width: fit-content; }
+
+/* Figma: label at its own width, then a fixed 357px gap, body fills the rest */
+.cs-row { display: grid; grid-template-columns: auto 1fr; gap: 24px clamp(40px, 18.6vw, 357px); padding-inline: var(--gx); max-width: 1920px; width: 100%; margin: 0 auto; }
+.cs-row__label { font: 700 clamp(22px, 1.46vw, 28px)/1.25 var(--text); letter-spacing: -0.3px; text-transform: uppercase; width: fit-content; }
+.cs-row__body { display: flex; flex-direction: column; gap: clamp(32px, 4.2vw, 80px); }
+.cs-lead { font: 700 clamp(22px, 1.46vw, 28px)/1.25 var(--text); letter-spacing: -0.3px; color: #757575; }
+.cs-text { font-size: clamp(18px, 1.15vw, 22px); line-height: 1.5; color: var(--char); }
+.cs-text p + p { margin-top: 1.5em; }
+.cs-text strong { font-weight: 400; } /* Figma body has no bold run-ins */
+
+.cs-meta { display: grid; grid-template-columns: 180px 384px 1fr; gap: 40px clamp(40px, 5.8vw, 112px); padding-inline: var(--gx); max-width: 1920px; width: 100%; margin: 0 auto; }
+.cs-meta dt { font-size: 18px; line-height: 1.55; color: var(--orange); margin-bottom: 10px; }
+.cs-meta dd { margin: 0; font-size: clamp(18px, 1.15vw, 22px); line-height: 1.5; color: var(--char); }
+
+.cs-img { width: 100%; overflow: hidden; }
+.cs-img img { width: 100%; height: 100%; object-fit: cover; }
+.cs-img--pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cs-img--pair img { aspect-ratio: 955 / 1194; }
+.cs-stack { display: flex; flex-direction: column; }
+
+.cs-logos { background: #f5f5f5; min-height: clamp(160px, 14.2vw, 272px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 32px; padding: clamp(48px, 5.2vw, 100px) var(--gx); }
+.cs-logos img { height: clamp(40px, 3.75vw, 72px); width: auto; }
+
+.related { padding: 80px var(--gx); max-width: 1920px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 35px; }
+.related__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.related__all { font-size: clamp(18px, 1.15vw, 22px); line-height: 1.5; color: var(--orange); }
+.related__all:hover { text-decoration: underline; }
+.related__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; align-items: start; }
+.rcard { display: flex; flex-direction: column; gap: 32px; }
+.rcard .media { border-radius: 30px; aspect-ratio: 537 / 388; }
+.rcard__txt { display: flex; flex-direction: column; gap: 16px; }
+.rcard .eyebrow-x { color: var(--orange); }
+.rcard .work-title { color: var(--ink); }
+
+@media (max-width: 1024px) {
+  .related__grid { grid-template-columns: 1fr 1fr; }
+  .work-card { flex-basis: calc((100% - 40px) / 2); }
+  .work-card--feature, .work-card--feature:nth-child(2) { flex-basis: 100%; }
+  .touch__box { grid-template-columns: 1fr; }
+  .cs-row { grid-template-columns: 1fr; }
+  .cs-meta { grid-template-columns: 1fr 1fr; }
+  .cs-meta > :last-child { grid-column: 1 / -1; }
+  .cs-logos { justify-content: center; }
+}
+@media (max-width: 640px) {
+  .related__grid { grid-template-columns: 1fr; }
+  .work-card { flex-basis: 100%; }
+  .work-card--feature, .work-card--feature:nth-child(2) { padding: 24px; }
+  .work-card .media { height: 280px; }
+  .touch__box { padding: 20px; }
+  .touch fieldset { grid-template-columns: 1fr; }
+  .cs-meta { grid-template-columns: 1fr; }
+  .cs-img--pair { grid-template-columns: 1fr; }
+  .trusted__row { justify-content: center; }
+}
+.cs-meta > dl { display: contents; }
+@media (max-width: 640px) {
+  .work-cats .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gx)); padding-inline: var(--gx); scrollbar-width: none; }
+  .work-cats .chip { flex: none; }
+}
+/* Figma "BD Megatoya Extended Semi Bold" (Grubz intro label) */
+.cs-row__label--ext { font-family: var(--display-ext); font-weight: 600; }
+@media (max-width: 600px) {
+  .trusted__rows { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+                           mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%); }
+  .trusted__row.is-marquee img { width: 76px; margin-right: 32px; }
+}

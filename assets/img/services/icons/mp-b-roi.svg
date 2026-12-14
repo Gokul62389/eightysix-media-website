@@ -1,0 +1,47 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="48" height="48" fill="#DADADA" fill-opacity="0.3"/>
+<g id="Media Production">
+<rect width="1920" height="5990" transform="translate(-1426 -2189)" fill="white"/>
+<g id="Frame 124">
+<rect width="1920" height="680" transform="translate(-1426 -380)" fill="#161616"/>
+<g id="Frame 123">
+<g id="Frame 121">
+<g id="icon/Measurable ROI">
+<g id="icon" clip-path="url(#clip0_1026_843)">
+<g id="Layer 1">
+<g id="Group">
+<path id="Vector" d="M46.3122 0.361572H32.4819C31.9493 0.361572 31.5176 0.793309 31.5176 1.32588V46.6741C31.5176 47.2067 31.9493 47.6384 32.4819 47.6384H46.3122C46.8448 47.6384 47.2765 47.2067 47.2765 46.6741V1.32588C47.2765 0.793309 46.8448 0.361572 46.3122 0.361572Z" fill="url(#paint0_linear_1026_843)"/>
+<path id="Vector_2" d="M30.5544 16.1205H16.7241C16.1915 16.1205 15.7598 16.5522 15.7598 17.0848V46.674C15.7598 47.2066 16.1915 47.6384 16.7241 47.6384H30.5544C31.087 47.6384 31.5187 47.2066 31.5187 46.674V17.0848C31.5187 16.5522 31.087 16.1205 30.5544 16.1205Z" fill="url(#paint1_linear_1026_843)"/>
+<path id="Vector_3" d="M14.7946 31.8795H0.964311C0.431737 31.8795 0 32.3112 0 32.8438V46.6741C0 47.2067 0.431737 47.6384 0.964311 47.6384H14.7946C15.3272 47.6384 15.7589 47.2067 15.7589 46.6741V32.8438C15.7589 32.3112 15.3272 31.8795 14.7946 31.8795Z" fill="url(#paint2_linear_1026_843)"/>
+<path id="Vector_4" d="M47.276 47.6348C46.8767 47.6348 46.5527 47.3109 46.5527 46.9116V1.10832C46.5527 0.709026 46.8767 0.385071 47.276 0.385071C47.6753 0.385071 47.9992 0.709026 47.9992 1.10832V46.9116C47.9992 47.3109 47.6753 47.6348 47.276 47.6348Z" fill="white"/>
+<path id="Vector_5" d="M31.5182 47.6349C31.1189 47.6349 30.7949 47.3109 30.7949 46.9116V16.862C30.7949 16.4627 31.1189 16.1388 31.5182 16.1388C31.9175 16.1388 32.2414 16.4627 32.2414 16.862V46.9116C32.2414 47.3109 31.9175 47.6349 31.5182 47.6349Z" fill="white"/>
+<path id="Vector_6" d="M15.7584 47.6348C15.3591 47.6348 15.0352 47.3109 15.0352 46.9116V32.6204C15.0352 32.2211 15.3591 31.8972 15.7584 31.8972C16.1577 31.8972 16.4816 32.2211 16.4816 32.6204V46.9116C16.4816 47.3109 16.1577 47.6348 15.7584 47.6348Z" fill="white"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_1026_843" x1="52.1218" y1="9.71131" x2="17.4462" y2="48.6488" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFCDBA"/>
+<stop offset="0.3" stop-color="#FF4E00"/>
+<stop offset="1" stop-color="#DA1A00"/>
+</linearGradient>
+<linearGradient id="paint1_linear_1026_843" x1="31.2378" y1="23.347" x2="5.6323" y2="52.0995" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFCDBA"/>
+<stop offset="0.3" stop-color="#FF4E00"/>
+<stop offset="1" stop-color="#DA1A00"/>
+</linearGradient>
+<linearGradient id="paint2_linear_1026_843" x1="14.219" y1="32.6403" x2="-2.31636" y2="51.2079" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFCDBA"/>
+<stop offset="0.3" stop-color="#FF4E00"/>
+<stop offset="1" stop-color="#DA1A00"/>
+</linearGradient>
+<clipPath id="clip0_1026_843">
+<rect width="48" height="47.2768" fill="white" transform="translate(0 0.361572)"/>
+</clipPath>
+</defs>
+</svg>

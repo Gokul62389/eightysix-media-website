@@ -1,0 +1,182 @@
+// Shared behaviour for every page: smooth scroll, nav state, mobile menu, reveals, filter chips, newsletter form.
+(() => {
+  const reduce = !window.MOTION || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // smooth scroll (Lenis) driven by GSAP's ticker so ScrollTrigger stays in sync
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.1 });
+    window.lenis = lenis;
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+    }
+  }
+  const scrollTo = y => lenis ? lenis.scrollTo(y) : window.scrollTo({ top: typeof y === 'number' ? y : y.offsetTop, behavior: reduce ? 'auto' : 'smooth' });
+  window.siteScrollTo = scrollTo;
+
+  // nav: solid after the first screen fold, hides on scroll down, returns on scroll up
+  const nav = document.querySelector('[data-nav]');
+  let lastY = 0;
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle('is-solid', y > 40);
+    nav.classList.toggle('is-hidden', y > 400 && y > lastY && !document.body.classList.contains('menu-open'));
+    lastY = y;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // mobile menu
+  const btn = document.querySelector('.nav__menu');
+  const menu = document.getElementById('menu');
+  const setMenu = open => {
+    btn.setAttribute('aria-expanded', open);
+    btn.querySelector('span').textContent = open ? 'Close' : 'Menu';
+    menu.hidden = !open;
+    document.body.classList.toggle('menu-open', open);
+    open ? lenis?.stop() : lenis?.start();
+  };
+  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); btn.focus(); } });
+
+  // back to top
+  document.querySelectorAll('[data-totop]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo(0); }));
+
+  // reveal on scroll
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+  // count-up numbers: <b data-count>500+</b> — counts from 0 to the number in the text, keeping any prefix/suffix
+  const counters = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    counters.unobserve(en.target);
+    const el = en.target, { final, pre, post, to, dec } = el._count;
+    const dur = 1800, t0 = performance.now();
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4); // ease-out quart
+      el.textContent = p < 1 ? pre + (to * e).toLocaleString('en', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + post : final;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }), { threshold: 0.6 });
+  if (!reduce) document.querySelectorAll('[data-count]').forEach(el => {
+    const final = el.textContent, m = final.match(/^(\D*)([\d.,]+)(.*)$/s);
+    if (!m) return;
+    const [, pre, num, post] = m;
+    el._count = { final, pre, post, to: parseFloat(num.replace(/,/g, '')), dec: (num.split('.')[1] || '').length };
+    el.style.display = 'inline-block';
+    el.style.minWidth = el.getBoundingClientRect().width + 'px'; // stop the layout shifting while digits change
+    el.textContent = pre + '0' + post; // start at 0 so the real number doesn't flash first
+    counters.observe(el);
+  });
+
+  // filter chips: <div data-filter="#target"> chips with data-value; items carry data-cat="a b"
+  document.querySelectorAll('[data-filter]').forEach(bar => {
+    const target = document.querySelector(bar.dataset.filter);
+    bar.addEventListener('click', e => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      bar.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
+      const v = chip.dataset.value;
+      target.querySelectorAll('[data-cat]').forEach(it => { it.hidden = v !== 'all' && !it.dataset.cat.split(' ').includes(v); });
+      document.dispatchEvent(new CustomEvent('filter:change', { detail: { bar, value: v } }));
+      window.ScrollTrigger?.refresh();
+    });
+  });
+
+  // page transition: an orange curtain sweeps up with a curved leading edge, shows the 86 mark and where you're
+  // going, then lifts off the next page. The next page paints already covered (html.pt-in, set in <head>).
+  const pt = document.querySelector('.pt');
+  if (pt && window.MOTION) {
+    const html = document.documentElement, sheet = pt.querySelector('.pt__sheet'), ink = pt.querySelector('.pt__ink');
+    const label = pt.querySelector('.pt__label > span'), mark = pt.querySelector('.pt__mark');
+    const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
+    const NAMES = { '': 'Home', services: 'Services', work: 'Work', about: 'About', news: 'News Room', contact: 'Contact', careers: 'Careers' };
+    const store = (v) => { try { v == null ? sessionStorage.removeItem('pt') : sessionStorage.setItem('pt', v); } catch (e) {} };
+    const stored = () => { try { return sessionStorage.getItem('pt'); } catch (e) { return null; } };
+    // curved edge only while moving; flat when the screen is fully covered or clear
+    const up = (from, to, curve) => [{ clipPath: from }, { clipPath: curve, offset: 0.5 }, { clipPath: to }];
+    const BELOW = 'inset(100% 0% 0% 0% round 0% 0% 0% 0% / 0vh 0vh 0vh 0vh)', FULL = 'inset(0% 0% 0% 0% round 0% 0% 0% 0% / 0vh 0vh 0vh 0vh)';
+    const ABOVE = 'inset(0% 0% 100% 0% round 0% 0% 0% 0% / 0vh 0vh 0vh 0vh)';
+    const RISING = 'inset(45% 0% 0% 0% round 50% 50% 0% 0% / 20vh 20vh 0vh 0vh)', LIFTING = 'inset(0% 0% 45% 0% round 0% 0% 50% 50% / 0vh 0vh 20vh 20vh)';
+
+    // arriving
+    if (html.classList.contains('pt-in')) {
+      label.textContent = stored() || '';
+      store(null);
+      const o = { duration: 900, easing: EASE, fill: 'both' };
+      label.animate([{ translate: '0 0' }, { translate: '0 -110%' }], { duration: 500, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'both' });
+      mark.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'both' });
+      sheet.animate(up(FULL, ABOVE, LIFTING), { ...o, delay: 250 });
+      const last = ink.animate(up(FULL, ABOVE, LIFTING), { ...o, delay: 390 });
+      const main = document.querySelector('main');
+      const settle = main?.animate([{ transform: 'translateY(9vh)' }, { transform: 'none' }], { duration: 1300, delay: 330, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+      last.finished.then(() => { html.classList.remove('pt-in'); pt.getAnimations({ subtree: true }).forEach(a => a.cancel()); });
+      // measure scroll positions only once main has stopped moving, or pinned sections start in the wrong place
+      (settle ? settle.finished : last.finished).then(() => window.ScrollTrigger?.refresh());
+    }
+
+    // leaving
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduce) return;
+      if (a.target && a.target !== '_self' || a.hasAttribute('download') || location.protocol === 'about:') return; // about: = inside the share bundle
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
+      e.preventDefault();
+      const name = NAMES[url.pathname.split('/')[1]] ?? '';
+      label.textContent = name;
+      store(name);
+      pt.classList.add('is-busy');
+      const o = { duration: 750, easing: EASE, fill: 'forwards' };
+      ink.animate(up(BELOW, FULL, RISING), o);
+      sheet.animate(up(BELOW, FULL, RISING), { ...o, delay: 110 });
+      mark.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 600, fill: 'forwards' });
+      label.animate([{ translate: '0 110%' }, { translate: '0 0' }], { duration: 650, delay: 520, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' })
+        .finished.then(() => { location.href = url.href; });
+    });
+
+    // back/forward cache brings the page back still covered; clear it
+    addEventListener('pageshow', ev => { if (ev.persisted) { pt.classList.remove('is-busy'); html.classList.remove('pt-in'); pt.getAnimations({ subtree: true }).forEach(a => a.cancel()); store(null); } });
+  }
+
+  /* ---------- cursor + magnetic buttons (mouse only) ---------- */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && window.gsap && !reduce) {
+    const cur = document.querySelector('.cursor'), label = cur.querySelector('.cursor__label');
+    // cursor labels for cards on every page (the homepage sets its own in the markup)
+    const CARD_LABELS = { 'a.work-card, .rcard': 'View', '.card__link, .card__title a, .feat a': 'Read', '.s-card, .tile': 'Explore' };
+    Object.entries(CARD_LABELS).forEach(([sel, text]) => document.querySelectorAll(sel).forEach(el => { el.dataset.cursor ||= text; }));
+    const xTo = gsap.quickTo(cur, 'x', { duration: 0.45, ease: 'power3' });
+    const yTo = gsap.quickTo(cur, 'y', { duration: 0.45, ease: 'power3' });
+    addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); });
+    document.addEventListener('pointerover', (e) => {
+      const t = e.target.closest('[data-cursor], a, button, summary, input');
+      cur.classList.toggle('is-label', !!t?.dataset?.cursor);
+      cur.classList.toggle('is-hover', !!t && !t.dataset.cursor);
+      if (t?.dataset?.cursor) label.textContent = t.dataset.cursor;
+    });
+    document.querySelectorAll('.magnetic').forEach((m) => {
+      const mx = gsap.quickTo(m, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+      const my = gsap.quickTo(m, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+      m.addEventListener('pointermove', (e) => { const r = m.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * 0.35); my((e.clientY - r.top - r.height / 2) * 0.35); });
+      m.addEventListener('pointerleave', () => { mx(0); my(0); });
+    });
+  } else {
+    document.querySelector('.cursor')?.remove();
+  }
+
+  // newsletter (no backend yet)
+  document.querySelectorAll('[data-subscribe]').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    const i = f.querySelector('input');
+    i.value = ''; i.placeholder = 'Thanks, you’re in.';
+  }));
+})();

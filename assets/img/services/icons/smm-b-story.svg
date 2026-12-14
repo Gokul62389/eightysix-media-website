@@ -1,0 +1,33 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="48" height="48" fill="#DADADA" fill-opacity="0.3"/>
+<g id="Social Media Management">
+<rect width="1920" height="6243" transform="translate(-120 -2266)" fill="white"/>
+<g id="Frame 124">
+<rect width="1920" height="208" transform="translate(-120 -80)" fill="#161616"/>
+<g id="Frame 123">
+<g id="Frame 119">
+<g id="icon/Story&#226;&#128;&#147;First Approach">
+<g id="icon" clip-path="url(#clip0_1026_843)">
+<g id="Layer 1">
+<g id="Group">
+<path id="Vector" d="M35.7114 47.9947L6.92727 45.7713C6.00781 45.7024 5.29688 44.9363 5.29688 44.0142V6.80467C5.29688 5.94885 5.91185 5.2168 6.75483 5.06916L35.5429 0.0268935C36.6211 -0.161951 37.6088 0.667738 37.6088 1.7624V46.238C37.6088 47.2645 36.7348 48.0736 35.7114 47.9947Z" fill="url(#paint0_linear_1026_843)"/>
+<path id="Vector_2" d="M42.7023 4.27283V45.0682H39.0469C40.1072 45.0682 40.9721 44.203 40.9721 43.143V6.18407C40.9721 5.12407 40.1072 4.27283 39.0469 4.27283H42.7023Z" fill="white"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_1026_843" x1="36.6975" y1="0.218715" x2="1.19501" y2="61.4744" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFCDBA"/>
+<stop offset="0.3" stop-color="#FF4E00"/>
+<stop offset="1" stop-color="#DA1A00"/>
+</linearGradient>
+<clipPath id="clip0_1026_843">
+<rect width="37.4063" height="48" fill="white" transform="translate(5.29688)"/>
+</clipPath>
+</defs>
+</svg>

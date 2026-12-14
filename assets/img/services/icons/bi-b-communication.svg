@@ -1,0 +1,33 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="48" height="48" fill="#DADADA" fill-opacity="0.3"/>
+<g id="Branding &#38; Identity">
+<rect width="1920" height="6103" transform="translate(-646 -2239)" fill="white"/>
+<g id="Frame 124">
+<rect width="1920" height="724" transform="translate(-646 -402)" fill="#161616"/>
+<g id="Frame 123">
+<g id="Frame 121">
+<g id="icon/Better Communication">
+<g id="icon" clip-path="url(#clip0_1026_843)">
+<g id="Layer 1">
+<g id="Group">
+<path id="Vector" d="M48 24.6173C44.1124 26.5668 29.5367 26.0656 24.4137 24.7603C24.8451 25.5281 29.919 32.9322 40.76 33.4321C42.5562 33.5149 44.5282 33.4799 46.6929 33.2285C44.1888 41.3622 34.8986 47.7904 24.2325 47.7904C10.9773 47.7904 0 37.1403 0 24.0008C0 10.8613 10.7455 0.209656 24.0007 0.209656C37.2559 0.209656 48 11.0067 48 24.6173Z" fill="url(#paint0_linear_1026_843)"/>
+<path id="Vector_2" d="M42.499 34.2511C41.9122 34.2511 41.3223 34.237 40.7254 34.2096C30.6888 33.7474 25.5088 27.6411 24.1599 25.7814C23.9075 25.4328 23.9855 24.9463 24.3331 24.6939C24.6808 24.4406 25.1683 24.5196 25.4206 24.8672C26.6662 26.5851 31.4549 32.2242 40.7963 32.6549C42.508 32.7329 44.1539 32.6944 45.8353 32.5363C46.262 32.4998 46.6421 32.811 46.6836 33.2386C46.7232 33.6663 46.409 34.0464 45.9813 34.087C44.8148 34.1964 43.6634 34.2511 42.4989 34.2511H42.499Z" fill="white"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_1026_843" x1="40.0792" y1="7.85588" x2="6.64307" y2="42.455" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFCDBA"/>
+<stop offset="0.3" stop-color="#FF4E00"/>
+<stop offset="1" stop-color="#DA1A00"/>
+</linearGradient>
+<clipPath id="clip0_1026_843">
+<rect width="48" height="47.5807" fill="white" transform="translate(0 0.209656)"/>
+</clipPath>
+</defs>
+</svg>
