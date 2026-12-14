@@ -60,7 +60,7 @@
 .touch { padding-block: 80px; }
 .touch__box { background: var(--ink); color: var(--white); border-radius: 30px; padding: 48px; display: grid; grid-template-columns: 668fr 757fr; gap: clamp(40px, 8.3vw, 159px); align-items: center; }
 .touch__img { position: relative; border-radius: 30px; overflow: hidden; height: clamp(360px, 42.7vw, 820px); display: grid; place-items: center; }
-.touch__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.touch__img img, .touch__img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .touch__form { display: flex; flex-direction: column; gap: clamp(48px, 5.8vw, 112px); }
 .touch__fields { display: flex; flex-direction: column; gap: 32px; }
 .touch__fields legend { font-size: 22px; line-height: 1.5; margin-bottom: 32px; padding: 0; }
