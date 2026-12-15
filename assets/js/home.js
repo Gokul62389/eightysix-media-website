@@ -36,10 +36,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 $('#contact-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const f = e.target; let ok = true;
-  f.querySelectorAll('input[required]').forEach((i) => { const bad = !i.checkValidity(); i.parentElement.classList.toggle('is-bad', bad); ok = ok && !bad; });
+  f.querySelectorAll('input[required]').forEach((i) => { const bad = !i.checkValidity(); i.closest('.field').classList.toggle('is-bad', bad); ok = ok && !bad; });
   if (!ok) return;
   const v = (n) => f.elements[n].value.trim();
-  const body = `Hi Eighty Six Media,\n\nI'd like to talk about a project.\n\nName: ${v('first')} ${v('last')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nCity: ${v('city')}\n`;
+  const body = `Hi Eighty Six Media,\n\nI'd like to talk about a project.\n\nName: ${v('first')} ${v('last')}\nEmail: ${v('email')}\nPhone: ${v('phone_cc')} ${v('phone')}\nCity: ${v('city')}\n`;
   location.href = `mailto:ahlan@eightysixmedia.ae?subject=${encodeURIComponent('New enquiry from ' + v('first'))}&body=${encodeURIComponent(body)}`;
 });
 

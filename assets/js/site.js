@@ -192,6 +192,7 @@ document.querySelectorAll('form[data-lead]').forEach((form) => form.addEventList
   if (!ok) { form.querySelector(':invalid')?.focus(); return; }
   const data = new FormData(form), status = form.querySelector('[role="status"]');
   data.append('page', document.title);
+  if (data.has('phone_cc')) { data.set('phone', `${data.get('phone_cc')} ${data.get('phone')}`); data.delete('phone_cc'); }
   if (FORM_ENDPOINT) {
     const btn = form.querySelector('[type="submit"]'); btn.disabled = true;
     try {
@@ -207,3 +208,28 @@ document.querySelectorAll('form[data-lead]').forEach((form) => form.addEventList
   const body = [...data].map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`).join('\n');
   location.href = `mailto:ahlan@eightysixmedia.ae?subject=${encodeURIComponent('New enquiry from ' + data.get('name'))}&body=${encodeURIComponent(body)}`;
 }));
+
+/* ---------- phone fields: country code picker with flags (every tel input on the site) ---------- */
+// ISO code + dialling code; the first six (UAE + GCC) are pinned at the top, the rest sort by name.
+// ponytail: flags are emoji, which Windows renders as two letters ("AE"); swap in flag images if that matters.
+const DIAL = 'AE971 SA966 QA974 KW965 BH973 OM968 AF93 AL355 DZ213 AD376 AO244 AG1 AR54 AM374 AU61 AT43 AZ994 BS1 BD880 BB1 BY375 BE32 BZ501 BJ229 BT975 BO591 BA387 BW267 BR55 BN673 BG359 BF226 BI257 KH855 CM237 CA1 CV238 CF236 TD235 CL56 CN86 CO57 KM269 CG242 CD243 CR506 CI225 HR385 CU53 CY357 CZ420 DK45 DJ253 DM1 DO1 EC593 EG20 SV503 GQ240 ER291 EE372 SZ268 ET251 FJ679 FI358 FR33 GA241 GM220 GE995 DE49 GH233 GR30 GD1 GT502 GN224 GW245 GY592 HT509 HN504 HK852 HU36 IS354 IN91 ID62 IR98 IQ964 IE353 IL972 IT39 JM1 JP81 JO962 KZ7 KE254 KI686 XK383 KG996 LA856 LV371 LB961 LS266 LR231 LY218 LI423 LT370 LU352 MO853 MG261 MW265 MY60 MV960 ML223 MT356 MH692 MR222 MU230 MX52 FM691 MD373 MC377 MN976 ME382 MA212 MZ258 MM95 NA264 NR674 NP977 NL31 NZ64 NI505 NE227 NG234 KP850 MK389 NO47 PK92 PW680 PS970 PA507 PG675 PY595 PE51 PH63 PL48 PT351 PR1 RO40 RU7 RW250 KN1 LC1 VC1 WS685 SM378 ST239 SN221 RS381 SC248 SL232 SG65 SK421 SI386 SB677 SO252 ZA27 KR82 SS211 ES34 LK94 SD249 SR597 SE46 CH41 SY963 TW886 TJ992 TZ255 TH66 TL670 TG228 TO676 TT1 TN216 TR90 TM993 TV688 UG256 UA380 GB44 US1 UY598 UZ998 VU678 VA39 VE58 VN84 YE967 ZM260 ZW263'
+  .split(' ').map((s) => [s.slice(0, 2), '+' + s.slice(2)]);
+const regionName = new Intl.DisplayNames(['en'], { type: 'region' });
+const flagOf = (iso) => String.fromCodePoint(...[...iso].map((c) => 127397 + c.charCodeAt(0)));
+const dialOptions = (() => {
+  const opt = ([iso, code]) => `<option value="${code}" data-iso="${iso}">${flagOf(iso)} ${regionName.of(iso)} (${code})</option>`;
+  const rest = DIAL.slice(6).sort((a, b) => regionName.of(a[0]).localeCompare(regionName.of(b[0])));
+  return DIAL.slice(0, 6).map(opt).join('') + '<option disabled>──────────</option>' + rest.map(opt).join('');
+})();
+document.querySelectorAll('input[type="tel"]').forEach((input) => {
+  const wrap = document.createElement('span'), face = document.createElement('span'), sel = document.createElement('select');
+  wrap.className = 'tel'; face.className = 'tel__face'; face.setAttribute('aria-hidden', 'true');
+  sel.className = 'tel__cc'; sel.name = input.name + '_cc'; sel.setAttribute('aria-label', 'Country code'); sel.innerHTML = dialOptions;
+  const show = () => { const o = sel.selectedOptions[0]; face.textContent = `${flagOf(o.dataset.iso)} ${o.value}`; };
+  sel.addEventListener('change', show);
+  input.form?.addEventListener('reset', () => setTimeout(show));
+  input.before(wrap); wrap.append(face, sel, input); show();
+  face.style.color = getComputedStyle(input).color;
+  // the picker takes the left of the pill, so shorten the placeholder to what fits
+  input.placeholder = input.offsetWidth > 260 ? 'Phone Number' : 'Phone';  // match the pill's text colour (light and dark forms)
+});

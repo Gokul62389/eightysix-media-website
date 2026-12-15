@@ -194,3 +194,11 @@ html.pt-in .pt__mark { opacity: 1; }
 html:not(.motion) *, html:not(.motion) *::before, html:not(.motion) *::after { animation: none !important; }
 html:not(.motion) :is(.feat, .pcard, .tile, .s-card):hover img, html:not(.motion) .tile:hover .tile__arrow,
 html:not(.motion) .share__icons :hover, html:not(.motion) .trusted__row img:hover { transform: none; }
+
+/* phone fields: country code picker (built by site.js) sits inside the left of the input pill */
+.tel { position: relative; display: flex; width: 100%; }
+.tel input { flex: 1; min-width: 0; padding-left: 98px !important; padding-right: 16px !important; }
+.tel__face { position: absolute; left: 0; top: 0; bottom: 0; width: 86px; display: flex; align-items: center; gap: 5px; padding-left: 16px; font-size: 14px; white-space: nowrap; pointer-events: none; border-right: 1px solid rgba(128,128,128,.35); z-index: 1; }
+.tel__face::after { content: ""; width: 7px; height: 7px; margin-left: auto; margin-right: 9px; flex: none; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; }
+.tel__cc { position: absolute; left: 0; top: 0; bottom: 0; width: 86px; opacity: 0; cursor: pointer; z-index: 2; font-size: 16px; }
+.tel__cc:focus-visible ~ input { box-shadow: inset 0 0 0 1px var(--orange, #ff4e00); }

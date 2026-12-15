@@ -39,7 +39,7 @@ document.querySelectorAll('[data-touch-form]').forEach(form => {
     e.preventDefault();
     if (!stepValid(steps[1])) return;
     const d = Object.fromEntries(new FormData(form));
-    const body = `Name: ${d.first} ${d.last}\nEmail: ${d.email}\nPhone: ${d.phone}\nCity: ${d.city}\n\n${d.message}`;
+    const body = `Name: ${d.first} ${d.last}\nEmail: ${d.email}\nPhone: ${d.phone_cc || ''} ${d.phone}\nCity: ${d.city}\n\n${d.message}`;
     location.href = `mailto:ahlan@eightysixmedia.ae?subject=${encodeURIComponent('New enquiry from ' + d.first + ' ' + d.last)}&body=${encodeURIComponent(body)}`;
     steps[1].hidden = true;
     status.hidden = false;
