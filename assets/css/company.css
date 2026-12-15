@@ -9,6 +9,7 @@
 .split-hero { position: relative; min-height: min(1080px, 100vh); display: grid; grid-template-columns: 1fr 1fr; }
 /* Figma: 760px text block, bottom edge 170px above the hero's 1080px bottom */
 .split-hero__text { align-self: end; padding: 140px clamp(20px, 4.17vw, 80px) 170px var(--gx); display: flex; flex-direction: column; gap: 16px; max-width: calc(760px + var(--gx) + 80px); }
+.about-story { margin-top: 16px; }
 .split-hero__img { position: relative; overflow: hidden; }
 .split-hero__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .split-hero__img::after { content: ""; position: absolute; inset: 0; }
@@ -23,7 +24,7 @@
 }
 
 /* ---------- photo cards (About key message / vision / mission) ---------- */
-.pcards { display: grid; grid-template-columns: 1fr 576px; gap: 43px; align-items: center; padding-block: 80px 169px; /* Figma leaves 89px of white before the stats */ }
+.pcards { display: grid; grid-template-columns: 1fr 576px; gap: 43px; align-items: stretch; padding-block: 80px 169px; /* Figma leaves 89px of white before the stats */ }
 .pcards__side { display: grid; gap: 20px; }
 .pcard { position: relative; overflow: hidden; border-radius: 30px; color: var(--white); display: flex; flex-direction: column; justify-content: flex-end; padding: 240px 40px 40px; isolation: isolate; }
 .pcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1400ms var(--ease); }
