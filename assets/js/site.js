@@ -231,5 +231,5 @@ document.querySelectorAll('input[type="tel"]').forEach((input) => {
   input.before(wrap); wrap.append(face, sel, input); show();
   face.style.color = getComputedStyle(input).color;
   // the picker takes the left of the pill, so shorten the placeholder to what fits
-  input.placeholder = input.offsetWidth > 260 ? 'Phone Number' : 'Phone';  // match the pill's text colour (light and dark forms)
+  const w = input.offsetWidth; input.placeholder = w > 300 ? 'Phone Number' : w > 200 ? 'Phone' : '';  // match the pill's text colour (light and dark forms)
 });
