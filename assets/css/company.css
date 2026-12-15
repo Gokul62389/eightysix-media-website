@@ -131,16 +131,16 @@
 .c-hero .sub { margin-top: 48px; }
 .c-pills { background: rgba(255,255,255,.1); border-radius: 30px; padding: 12px 32px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; text-align: left; }
 .c-pills__label { font: 400 18px/normal var(--display); text-transform: uppercase; }
-.c-pills__row { display: flex; gap: 27px; flex-wrap: wrap; }
+.c-pills__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 27px; }
 .pill { display: flex; align-items: center; gap: 16px; padding: 8px 12px; border-radius: 30px; background: rgba(0,0,0,.12); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: var(--white); transition: background-color 300ms; }
 .pill:hover { background: rgba(240,78,48,.25); }
 .pill img { width: 35px; height: 35px; }
 .pill > span { display: flex; flex-direction: column; gap: 4px; }
 .pill small { display: block; font-size: 15px; line-height: 1.5; }
 .pill b { font-size: 18px; line-height: 1.55; }
-.pill .go { transition: transform 400ms var(--ease); }
+.pill .go { margin-left: auto; transition: transform 400ms var(--ease); }
 .pill:hover .go { transform: translateX(4px); }
-@media (max-width: 700px) { .c-pills { padding: 20px; width: 100%; } .c-pills__row { flex-direction: column; gap: 12px; width: 100%; } }
+@media (max-width: 700px) { .c-pills { padding: 20px; width: 100%; } .c-pills__row { grid-template-columns: 1fr; gap: 12px; width: 100%; } }
 
 .office { padding: 80px var(--gx); }
 .office__card { background: var(--white); color: var(--char); border-radius: 30px; padding: 48px; display: flex; flex-direction: column; gap: 67px; }
