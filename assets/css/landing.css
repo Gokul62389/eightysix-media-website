@@ -1,0 +1,24 @@
+/* Ad landing pages + creator sign-up pages: built on services.css (s-hero, s-features, s-touch) */
+.lp-hero__copy { max-width: 1200px; }
+.lp-hero__sub { max-width: 860px; margin-top: 20px; font-size: clamp(18px, 1.15vw, 22px); line-height: 1.5; color: var(--white); }
+.lp-hero__cta { margin-top: 32px; }
+
+.lp-block { padding-block: clamp(64px, 6.25vw, 120px) 0; display: flex; flex-direction: column; gap: 28px; max-width: calc(1320px + 2 * var(--gx)); }
+.lp-list { display: flex; flex-direction: column; gap: 14px; padding-left: 1.3em; list-style: disc; font-size: clamp(18px, 1.15vw, 22px); line-height: 1.5; }
+.lp-list li::marker { color: var(--orange); }
+.lp-note { font-size: clamp(18px, 1.15vw, 22px); line-height: 1.5; color: #757575; max-width: 1100px; }
+.lp-get { margin-top: 12px; }
+.lp-belief p { font-size: clamp(18px, 1.15vw, 22px); line-height: 1.5; color: #757575; max-width: 1100px; }
+.lp-belief p:last-child { color: var(--ink); font-weight: 700; }
+.lp-split { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 40px; padding-bottom: clamp(64px, 6.25vw, 120px); }
+@media (max-width: 900px) { .lp-split { flex-direction: column; align-items: flex-start; } }
+
+.lp-trusted { padding-block: clamp(64px, 6.25vw, 120px) 40px; display: flex; flex-direction: column; align-items: center; gap: 48px; }
+.lp-trusted .h2 { text-align: center; }
+.lp-trusted__logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; }
+.lp-trusted__logos img { width: clamp(80px, 7.8vw, 150px); aspect-ratio: 1; object-fit: cover; mix-blend-mode: multiply; }
+
+.s-touch textarea { width: 100%; min-height: 140px; padding: 18px 30px; border: 0; border-radius: 30px; background: #1e1e1e; color: var(--white); font: 18px/1.5 inherit; font-family: inherit; resize: vertical; outline: 0; }
+.s-touch textarea::placeholder { color: #757575; }
+.s-touch textarea:focus { box-shadow: inset 0 0 0 1px var(--orange); }
+.s-touch__form label.is-bad input { outline: 2px solid var(--accent); }

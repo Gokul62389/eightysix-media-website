@@ -11,6 +11,12 @@
 /* 1. hero */
 .hero { position: relative; height: clamp(640px, 56.25vw, 1080px); overflow: hidden; color: var(--white); }
 .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* slideshow: stacked slides fade (timing in home.js, 5s like the live site) */
+.hero__img { opacity: 0; transition: opacity 500ms ease; }
+.hero__img.is-on { opacity: 1; }
+.hero__dots { position: absolute; z-index: 2; right: var(--gx); bottom: 47px; display: flex; gap: 10px; }
+.hero__dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgba(22,22,22,.3); cursor: pointer; }
+.hero__dots button[aria-current="true"] { background: var(--accent); }
 /* Figma blends transparent-black → white unpremultiplied, which greys the middle; these stops reproduce that */
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(0,0,0,0) 50.44%, rgba(64,64,64,.25) 62.83%, rgba(128,128,128,.5) 75.22%, rgba(191,191,191,.75) 87.61%, #fff 100%); }
@@ -54,11 +60,6 @@
 .reel__sub { font-size: 18px; line-height: 1.55; color: var(--char); text-transform: capitalize; }
 .reel__frame { position: relative; height: clamp(320px, 44.8vw, 860px); border-radius: 24px; overflow: hidden; background: #000; }
 .reel__frame video { width: 100%; height: 100%; object-fit: cover; }
-.reel__play { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.45); transition: background-color 300ms; }
-.reel__play img { width: clamp(80px, 7.3vw, 140px); height: auto; transition: opacity 300ms; }
-.reel__play[aria-pressed="true"] { background: none; }
-.reel__play[aria-pressed="true"] img { opacity: 0; }
-.reel__play[aria-pressed="true"]:hover img, .reel__play[aria-pressed="true"]:focus-visible img { opacity: .9; }
 
 /* 4. clients */
 .clients { padding: 80px var(--gx); display: flex; flex-direction: column; align-items: center; gap: 66px; }

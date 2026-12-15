@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300..900&family=Nunito:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/eightysix-media-website/assets/css/site.css?v=99229181">
-<link rel="stylesheet" href="/eightysix-media-website/assets/css/home.css?v=be32731c">
+<link rel="stylesheet" href="/eightysix-media-website/assets/css/home.css?v=716b04ae">
 <script>window.MOTION=false;/* set true to bring back the motion layer (transitions, cursor, smooth scroll, reveals, marquee, hover zooms) */
 (h=>{h.classList.replace('no-js','js');if(MOTION){h.classList.add('motion');try{sessionStorage.getItem('pt')&&h.classList.add('pt-in')}catch(e){}}})(document.documentElement)</script>
 </head>
@@ -32,7 +32,15 @@
 <main id="main">
 <!-- 1. Hero (splash) -->
 <section class="hero">
-  <img class="hero__img" src="/eightysix-media-website/assets/img/home/uae-flag.jpg" alt="The UAE flag over a misty desert as jets fly past, with Proud of UAE in Arabic" width="2000" height="1129">
+  <div class="hero__slides" aria-roledescription="carousel" aria-label="Featured work">
+    <img class="hero__img is-on" src="/eightysix-media-website/assets/img/home/slides/0.jpg" alt="The UAE flag over a misty desert as jets fly past, with Proud of UAE in Arabic" width="1920" height="1080" fetchpriority="high">
+    <img class="hero__img" src="/eightysix-media-website/assets/img/home/slides/1.jpg" alt="Celebrating the Spirit of Ramadan: a woman in an abaya beside an Audi e-tron by the sea" width="1920" height="1080" loading="lazy">
+    <img class="hero__img" src="/eightysix-media-website/assets/img/home/slides/2.jpg" alt="A couple with a camel in the desert, holding a bottled drink" width="1920" height="1080" loading="lazy">
+    <img class="hero__img" src="/eightysix-media-website/assets/img/home/slides/3.jpg" alt="#SunSeaSaadiyat: a family running along the beach" width="1920" height="1080" loading="lazy">
+    <img class="hero__img" src="/eightysix-media-website/assets/img/home/slides/4.jpg" alt="An Emirati woman in a gold burqa surrounded by flowers" width="1920" height="1080" loading="lazy">
+    <img class="hero__img" src="/eightysix-media-website/assets/img/home/slides/5.jpg" alt="#Driven by love: a mother and daughter beside a Volkswagen" width="1920" height="1080" loading="lazy">
+  </div>
+  <div class="hero__dots"><button type="button" aria-label="Show slide 1" aria-current="true"></button><button type="button" aria-label="Show slide 2"></button><button type="button" aria-label="Show slide 3"></button><button type="button" aria-label="Show slide 4"></button><button type="button" aria-label="Show slide 5"></button><button type="button" aria-label="Show slide 6"></button></div>
   <div class="hero__copy">
     <p class="hero__tag">#ThinkOutsideTheScreen</p>
     <h1 class="hero__title">Leading Digital Marketing Agency<br> in Abu Dhabi, UAE</h1>
@@ -104,13 +112,12 @@
       <source src="/eightysix-media-website/assets/video/v1-t.mp4" type="video/mp4" media="(max-width: 767px)">
       <source src="/eightysix-media-website/assets/video/v1-w.mp4" type="video/mp4">
     </video>
-    <button class="reel__play" type="button" aria-label="Play showreel" aria-pressed="false"><img src="/eightysix-media-website/assets/img/home/icons/play.svg" alt="" width="140" height="140"></button>
   </div>
 </section>
 
 <!-- 4. Trusted by -->
 <section class="clients">
-  <h2 class="h2 grad-text">Trusted by leading brands across Dubai</h2>
+  <h2 class="h2 grad-text">Trusted by leading brands across the UAE</h2>
   <div class="clients__rows">
     <div class="clients__row">
       <img src="/eightysix-media-website/assets/img/clients/01-audi.png" alt="Audi" width="150" height="150" loading="lazy">
@@ -160,7 +167,7 @@
 <section class="insights" id="insights">
   <h2 class="h2 grad-text">Our Insights</h2>
   <div class="insights__grid">
-    <a class="post post--big" href="/eightysix-media-website/news/">
+    <a class="post post--big" href="/eightysix-media-website/news/generative-engine-optimization-geo/">
       <img src="/eightysix-media-website/assets/img/home/burqa-portrait.jpg" alt="Emirati woman in a gold burqa" width="1600" height="2000" loading="lazy">
       <div class="post__body">
         <p class="post__cat">Search engine optimization</p>
@@ -168,11 +175,11 @@
         <span class="post__more">Read More <img src="/eightysix-media-website/assets/img/home/icons/circle-chev-white.svg" alt="" width="24" height="24"></span>
       </div>
     </a>
-    <a class="post" href="/eightysix-media-website/news/">
+    <a class="post" href="/eightysix-media-website/news/what-is-digital-marketing-how-it-works/">
       <img src="/eightysix-media-website/assets/img/home/rain-audi-etron.jpg" alt="Audi e-tron GT outside the Rain café" width="1600" height="2000" loading="lazy">
       <div class="post__body">
         <p class="post__cat">Digital marketing</p>
-        <h3>What Is Digital Marketing &amp; How It Works in 2025</h3>
+        <h3>What Is Digital Marketing &amp; How It Works</h3>
         <span class="post__more">Read More <img src="/eightysix-media-website/assets/img/home/icons/circle-chev-white.svg" alt="" width="24" height="24"></span>
       </div>
     </a>
@@ -193,15 +200,15 @@
   <div class="faq__row">
     <div class="faq__side">
       <h3>General Questions</h3>
-      <p>How does EightySix Media compare to other digital marketing agencies in Abu Dhabi?</p>
+      <p>How does Eighty Six Media compare to other digital marketing agencies in Abu Dhabi?</p>
     </div>
     <div class="faq__list">
-      <details class="qa" open><summary>How does EightySix Media compare to other digital marketing agencies in Abu Dhabi?</summary><p>Eighty Six Media doesn't aim to compete directly with other agencies. Our vision is to become the best in the UAE by offering innovative digital marketing solutions. Our services start from brand identity creation till marketing and advertising and more. While other agencies might think "inside the screen," we think beyond it, crafting timeless creations that resonate today and tomorrow.</p></details>
-      <details class="qa"><summary>What digital marketing services does EightySix Media offer to help my business grow online?</summary><p>Six specialist services under one roof: branding and identity, social media management, campaign management, media production, PR and influencer partnerships, and UGC content creation.</p></details>
+      <details class="qa" open><summary>How does Eighty Six Media compare to other digital marketing agencies in Abu Dhabi?</summary><p>Eighty Six Media doesn't aim to compete directly with other agencies. Our vision is to become the best in the UAE by offering innovative digital marketing solutions. Our services start from brand identity creation till marketing and advertising and more. While other agencies might think "inside the screen," we think beyond it, crafting timeless creations that resonate today and tomorrow.</p></details>
+      <details class="qa"><summary>What digital marketing services does Eighty Six Media offer to help my business grow online?</summary><p>Six specialist services under one roof: branding and identity, social media management, campaign management, media production, PR and influencer partnerships, and UGC content creation.</p></details>
       <details class="qa"><summary>Is there a high demand for digital marketing services in the UAE?</summary><p>Yes. UAE audiences spend a large share of their day on social and search, so businesses that show up there consistently, with content made for this market, win attention and sales.</p></details>
       <details class="qa"><summary>Why is a strong branding agency important for my business?</summary><p>A clear identity humanises your business and builds an emotional connection with your audience, so every ad, post and shoot that follows works harder.</p></details>
       <details class="qa"><summary>How can social media marketing help my business reach more people in Abu Dhabi?</summary><p>By showing up where your audience already spends its time, in the tone and language it trusts, and by measuring what actually moves sales rather than chasing likes.</p></details>
-      <details class="qa"><summary>Why choose EightySix Media for digital marketing in Abu Dhabi?</summary><p>Strategy, content, production and PR sit in one team, so your brand tells one story everywhere. We’ve delivered 70+ productions and 500+ PR campaigns from Abu Dhabi.</p></details>
+      <details class="qa"><summary>Why choose Eighty Six Media for digital marketing in Abu Dhabi?</summary><p>Strategy, content, production and PR sit in one team, so your brand tells one story everywhere. We’ve delivered 70+ productions and 500+ PR campaigns from Abu Dhabi.</p></details>
       <details class="qa"><summary>What are customized digital marketing services?</summary><p>A plan built for your brand, budget and market instead of a fixed package: we start from your goal and choose the services and channels that get you there.</p></details>
     </div>
   </div>
@@ -219,21 +226,21 @@
     </div>
     <div class="footer__cols">
       <div><p class="footer__h">Explore</p><a href="/eightysix-media-website/about/">About us</a><a href="/eightysix-media-website/work/">Our Work</a><a href="/eightysix-media-website/services/">Our Services</a><a href="/eightysix-media-website/news/">Blog</a><a href="/eightysix-media-website/careers/">Careers</a><a href="/eightysix-media-website/contact/">Contact</a></div>
-      <div><p class="footer__h">Services</p><a href="/eightysix-media-website/services/branding-identity/">Branding &amp; Identity</a><a href="/eightysix-media-website/services/social-media-management/">Social Media</a><a href="/eightysix-media-website/services/campaign-management/">Campaigns</a><a href="/eightysix-media-website/services/media-production/">Media Production</a><a href="/eightysix-media-website/services/pr-agency/">PR Agency</a><a href="/eightysix-media-website/services/ugc/">UGC Content</a></div>
+      <div><p class="footer__h">Services</p><a href="/eightysix-media-website/services/branding-identity/">Branding &amp; Identity</a><a href="/eightysix-media-website/services/social-media-management/">Social Media</a><a href="/eightysix-media-website/services/campaign-management/">Campaigns</a><a href="/eightysix-media-website/services/media-production/">Media Production</a><a href="/eightysix-media-website/services/pr-agency/">PR Agency</a><a href="/eightysix-media-website/services/ugc/">UGC Content</a><a href="/eightysix-media-website/services/website-design-development/">Web Design &amp; Development</a><a href="/eightysix-media-website/services/seo/">SEO</a><a href="/eightysix-media-website/services/e-commerce/">E-commerce</a></div>
       <div><p class="footer__h">Contact</p><a href="tel:+971555334433">+971 55 533 4433</a><a href="tel:+97126359729">+971 2 635 9729</a><a href="mailto:ahlan@eightysixmedia.ae">ahlan@eightysixmedia.ae</a><span>Corniche – Abu Dhabi, UAE</span></div>
     </div>
   </div>
-  <div class="footer__word"><img src="/eightysix-media-website/assets/logos/footer-wordmark.svg" alt="EightySix Media" width="1760" height="186" loading="lazy"></div>
+  <div class="footer__word"><img src="/eightysix-media-website/assets/logos/footer-wordmark.svg" alt="Eighty Six Media" width="1760" height="186" loading="lazy"></div>
   <div class="footer__bottom">
-    <span>© 2026 Eighty Six Media L.L.C. · <a href="#">Privacy Policy</a></span>
-    <span class="footer__social"><a href="https://www.instagram.com/eightysixmedia/" rel="noopener">Instagram</a><a href="#">TikTok</a><a href="#">LinkedIn</a><a href="#">Facebook</a></span>
+    <span>© 2026 Eighty Six Media L.L.C. · <a href="/eightysix-media-website/privacy-policy/">Privacy Policy</a></span>
+    <span class="footer__social"><a href="https://www.instagram.com/eightysixmedia.ae/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@eightysixmedia.ae" rel="noopener">TikTok</a><a href="https://www.linkedin.com/company/eightysixmedia" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/eightysixmedia.ae" rel="noopener">Facebook</a></span>
     <a href="#top" class="totop" data-totop>Back to top <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3m-4 4 4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </footer>
 <script src="/eightysix-media-website/assets/vendor/lenis.min.js"></script>
 <script src="/eightysix-media-website/assets/vendor/gsap.min.js"></script>
 <script src="/eightysix-media-website/assets/vendor/ScrollTrigger.min.js"></script>
-<script src="/eightysix-media-website/assets/js/site.js?v=19bb6bfa"></script>
-<script src="/eightysix-media-website/assets/js/home.js?v=958cb6e2"></script>
+<script src="/eightysix-media-website/assets/js/site.js?v=40fb41bd"></script>
+<script src="/eightysix-media-website/assets/js/home.js?v=f63e8ac4"></script>
 </body>
 </html>

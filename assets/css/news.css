@@ -149,3 +149,9 @@ body:not(.nav-hidden) .tocbar { top: var(--nav-h, 136px); }
 .latest__head { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 35px; }
 .latest__all { font-size: 22px; color: var(--orange); }
 .latest__all:hover { color: var(--ink); }
+
+/* ---------- thank-you page ---------- */
+.thanks { min-height: 80svh; display: flex; align-items: center; padding-bottom: 120px; }
+.thanks__inner { display: flex; flex-direction: column; gap: 24px; max-width: 900px; }
+.thanks__inner a:not(.btn) { color: var(--orange); }
+.thanks__actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }

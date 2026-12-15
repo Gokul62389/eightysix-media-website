@@ -1,5 +1,24 @@
-// Homepage: services carousel arrows, showreel play/pause, contact form. Nav, menu and footer come from site.js.
+// Homepage: services carousel arrows, showreel autoplay, contact form. Nav, menu and footer come from site.js.
 const $ = (s, r = document) => r.querySelector(s);
+
+/* ---------- hero slideshow: fades every 5s, pauses while a dot has keyboard focus ---------- */
+{
+  const slides = [...document.querySelectorAll('.hero__img')], dots = [...document.querySelectorAll('.hero__dots button')];
+  const hero = document.querySelector('.hero');
+  let i = 0, timer;
+  const show = (n) => {
+    slides[i].classList.remove('is-on'); dots[i].removeAttribute('aria-current');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('is-on'); dots[i].setAttribute('aria-current', 'true');
+  };
+  const stop = () => clearInterval(timer);
+  const start = () => { stop(); timer = setInterval(() => show(i + 1), 5000); };
+  dots.forEach((d, n) => d.addEventListener('click', () => { show(n); start(); }));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    start();
+    hero.addEventListener('focusin', stop); hero.addEventListener('focusout', start);
+  }
+}
 
 /* ---------- services carousel ---------- */
 const track = $('#svc-track'), prev = $('.arrow-btn--prev'), next = $('.arrow-btn--next');
@@ -7,25 +26,10 @@ const step = () => track.firstElementChild.offsetWidth + 24; // one card + gap
 prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
 next.addEventListener('click', () => track.scrollBy({ left: step() }));
 
-/* ---------- showreel ---------- */
-const video = $('.reel__frame video'), play = $('.reel__play');
-const setPlaying = (on) => {
-  play.setAttribute('aria-pressed', String(on));
-  play.setAttribute('aria-label', on ? 'Pause showreel' : 'Play showreel');
-};
-let userPaused = false;
-play.addEventListener('click', () => {
-  const on = video.paused;
-  userPaused = !on;
-  on ? video.play().catch(() => {}) : video.pause();
-  setPlaying(on);
-});
-// plays by itself (muted) while on screen, pauses when scrolled away; a manual pause sticks
+/* ---------- showreel: plays muted while on screen, pauses when scrolled away ---------- */
+const video = $('.reel__frame video');
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  new IntersectionObserver(([en]) => {
-    if (en.isIntersecting && !userPaused) video.play().then(() => setPlaying(true)).catch(() => {});
-    else if (!en.isIntersecting && !video.paused) { video.pause(); setPlaying(false); }
-  }, { threshold: 0.35 }).observe(video);
+  new IntersectionObserver(([en]) => { en.isIntersecting ? video.play().catch(() => {}) : video.pause(); }, { threshold: 0.35 }).observe(video);
 }
 
 /* ---------- contact form → email with details filled in ---------- */

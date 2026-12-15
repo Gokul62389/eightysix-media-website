@@ -180,3 +180,30 @@
     i.value = ''; i.placeholder = 'Thanks, you’re in.';
   }));
 })();
+
+/* ---------- lead forms (landing pages): form service if configured, else the visitor's email app ---------- */
+// ponytail: paste the form service's endpoint URL here (Formspree, Basin…) to receive submissions directly;
+// while it's empty the form opens an email to ahlan@ with the details filled in.
+const FORM_ENDPOINT = '';
+document.querySelectorAll('form[data-lead]').forEach((form) => form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  let ok = true;
+  form.querySelectorAll('[required]').forEach((i) => { const bad = !i.checkValidity(); i.closest('label')?.classList.toggle('is-bad', bad); ok = ok && !bad; });
+  if (!ok) { form.querySelector(':invalid')?.focus(); return; }
+  const data = new FormData(form), status = form.querySelector('[role="status"]');
+  data.append('page', document.title);
+  if (FORM_ENDPOINT) {
+    const btn = form.querySelector('[type="submit"]'); btn.disabled = true;
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(r.status);
+      location.href = '/eightysix-media-website/thank-you/';
+    } catch {
+      btn.disabled = false;
+      if (status) { status.hidden = false; status.textContent = 'Sorry, that didn’t send. Please call +971 2 635 9729 or email ahlan@eightysixmedia.ae.'; }
+    }
+    return;
+  }
+  const body = [...data].map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`).join('\n');
+  location.href = `mailto:ahlan@eightysixmedia.ae?subject=${encodeURIComponent('New enquiry from ' + data.get('name'))}&body=${encodeURIComponent(body)}`;
+}));
