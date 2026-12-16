@@ -198,7 +198,7 @@ document.querySelectorAll('form[data-lead]').forEach((form) => form.addEventList
     try {
       const r = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       if (!r.ok) throw new Error(r.status);
-      location.href = '/eightysix-media-website/thank-you/';
+      location.href = '/thank-you/';
     } catch {
       btn.disabled = false;
       if (status) { status.hidden = false; status.textContent = 'Sorry, that didn’t send. Please call +971 2 635 9729 or email ahlan@eightysixmedia.ae.'; }
