@@ -56,6 +56,7 @@
   .stats__inner { height: auto; padding: 100px var(--gx); display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .stats__title { position: static; transform: none; width: auto; grid-column: 1 / -1; margin-bottom: 40px; }
   .stat { position: static; padding: 48px 40px; white-space: normal; }
+  .stat span { font-size: 16px; }
 }
 @media (max-width: 600px) { .stats__inner { grid-template-columns: 1fr; } }
 

@@ -209,3 +209,25 @@ html:not(.motion) .share__icons :hover, html:not(.motion) .trusted__row img:hove
   .tel__face { padding-left: 18px; gap: 6px; font-size: 14px; }
   .tel__face::after { margin-right: 10px; }
 }
+
+/* ---------- phone readability (Dec 2026 mobile QC); desktop keeps the Figma styling. "body" prefix: page CSS loads after site.css ---------- */
+@media (max-width: 767px) {
+  /* Figma's Title Case reads slowly in full sentences on a small screen: show the copy as written */
+  body .stat span, body .benefit, body .roles__card p, body .faq summary, body .faq details p, body .reel__sub, body .qa p, body .s-stat p, body .s-feature p, body .s-benefits h3, body .s-benefits p, body .s-faq__intro p, body .s-faq__list summary, body .s-faq__a, body .tile__bottom p:not(.tile__tags) { text-transform: none; }
+  body .label { font-size: 14px; }
+  /* white headlines over pale photos */
+  body .hero__copy, body .cs-hero__txt h1 { text-shadow: 0 1px 16px rgba(0,0,0,.45); }
+  /* orange on photos/dark cards: lighter tint so it stays legible */
+  body .post__cat { background: none; color: #ff8c5a; }
+  body .pcard .eyebrow-b { color: #ff8c5a; }
+  body .pcard::before { background: linear-gradient(to bottom, rgba(0,0,0,0) 15%, rgba(0,0,0,.8) 55%, #000); }
+  body .cs-hero__scroll { background: none; color: var(--white); font-size: 15px; }
+  /* WhatsApp pill becomes a round icon so it stops covering text (link keeps its accessible name) */
+  body .wa { font-size: 0; gap: 0; padding: 6px; }
+  /* article contents box */
+  body .toc { padding: 28px 20px; }
+  body .toc__head { gap: 12px; }
+  body .toc__meta { gap: 12px; font-size: 15px; }
+  body .toc__list a { padding: 14px 12px; gap: 12px; }
+  body .toc__list a.is-current .toc__now { display: none; }
+}
