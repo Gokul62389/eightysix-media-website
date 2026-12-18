@@ -14,8 +14,10 @@
 /* slideshow: stacked slides fade (timing in home.js, 5s like the live site) */
 .hero__img { opacity: 0; transition: opacity 500ms ease; }
 .hero__img.is-on { opacity: 1; }
-/* jets sit near the top of slide 1: on screens wider than 16:9 crop from the bottom so they stay clear of the nav */
-.hero__img:first-child { object-position: 50% 0; }
+/* --fx (per slide, in the HTML) keeps each slide's subject in view when narrow screens crop the sides;
+   jets sit near the top of slide 1, so on screens wider than 16:9 it crops from the bottom to clear the nav */
+.hero__img { object-position: var(--fx, 50%) 50%; }
+.hero__img:first-child { object-position: var(--fx, 50%) 0; }
 .hero__dots { position: absolute; z-index: 2; right: var(--gx); bottom: 47px; display: flex; gap: 10px; }
 .hero__dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgba(22,22,22,.3); cursor: pointer; }
 .hero__dots button[aria-current="true"] { background: var(--accent); }

@@ -7,7 +7,8 @@
 /* ---------- Work index ---------- */
 .work-hero { background: var(--char); padding-top: clamp(80px, 7.1vw, 136px); }
 .work-hero__inner {
-  background: #3a0700; min-height: clamp(520px, 56vw, 1076px);
+  /* 56vw like Figma, but never taller than the screen below the nav, so the headline stays above the fold */
+  background: #3a0700; min-height: max(520px, min(56vw, 1076px, calc(100svh - clamp(80px, 7.1vw, 136px))));
   display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
   padding: 0 clamp(20px, 18vw, 346px) clamp(64px, 8.85vw, 170px) clamp(20px, 5.2vw, 100px);
 }
