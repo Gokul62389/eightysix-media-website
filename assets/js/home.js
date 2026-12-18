@@ -47,9 +47,12 @@ $('#contact-form').addEventListener('submit', (e) => {
   location.href = `mailto:ahlan@eightysixmedia.ae?subject=${encodeURIComponent('New enquiry from ' + v('first'))}&body=${encodeURIComponent(body)}`;
 });
 
-// WhatsApp pill is fixed on screen; give it a solid background once the hero has scrolled away
+// WhatsApp pill is fixed on screen: dark backing when it sits below the hero, and it folds to the icon once the visitor scrolls
 const wa = document.querySelector('.wa'), hero = wa?.closest('section');
 if (wa && hero) {
-  const onScroll = () => wa.classList.toggle('is-stuck', hero.getBoundingClientRect().bottom < innerHeight - 40);
+  const onScroll = () => {
+    wa.classList.toggle('is-solid', hero.getBoundingClientRect().bottom < innerHeight - 40);
+    wa.classList.toggle('is-stuck', scrollY > 80);
+  };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 }

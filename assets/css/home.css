@@ -31,8 +31,15 @@
   font-size: 15px; line-height: 1.5; color: #000; opacity: .5; white-space: nowrap; }
 .wa { position: fixed; z-index: 40; right: 115px; bottom: 56px; color: var(--white); display: flex; align-items: center; gap: 9px; padding: 8px 12px; border-radius: 30px;
   background: rgba(0,0,0,.12); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); font-size: 18px; line-height: 1.55; text-transform: capitalize; white-space: nowrap; }
-/* sticky: once past the hero it sits over white/dark sections, so it goes solid to stay readable */
-.wa.is-stuck { background: rgba(22,22,22,.88); font-size: 0; gap: 0; padding: 6px; right: 24px; bottom: 24px; } /* past the hero: round icon in the corner so it clears the card titles and buttons */
+.wa { transition: right 600ms var(--ease), bottom 600ms var(--ease), padding 600ms var(--ease), gap 600ms var(--ease), background-color 400ms, -webkit-backdrop-filter 400ms, backdrop-filter 400ms; }
+.wa__label { display: block; max-width: 160px; overflow: hidden; transition: max-width 600ms var(--ease), opacity 300ms; }
+/* past the hero: the label slides shut and the pill drops its backdrop, leaving just the green icon in the corner so it clears the cards */
+.wa.is-solid { background-color: rgba(22,22,22,.88); }
+.wa.is-stuck { right: 24px; bottom: 24px; gap: 0; padding: 0; background-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.wa.is-stuck .wa__label { max-width: 0; opacity: 0; }
+.wa__icon { transition: filter 400ms; }
+.wa.is-stuck .wa__icon { filter: drop-shadow(0 2px 6px rgba(0,0,0,.3)); }
+@media (prefers-reduced-motion: reduce) { .wa, .wa__label { transition: none; } }
 .wa__icon { width: 35px; height: 35px; display: grid; place-items: center; background: url("/eightysix-media-website/assets/img/home/icons/wa-bg.png") center / 100% 100%; }
 .wa__icon img { width: 24.9px; height: 25px; }
 
