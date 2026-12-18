@@ -54,7 +54,7 @@
   }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
 
-  // count-up numbers: <b data-count>500+</b> — counts from 0 to the number in the text, keeping any prefix/suffix
+  // count-up numbers: <b data-count>500+</b>: counts from 0 to the number in the text, keeping any prefix/suffix
   const counters = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
     counters.unobserve(en.target);

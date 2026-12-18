@@ -11,6 +11,7 @@
 .ov-stats div { display: flex; flex-direction: column; gap: 6px; }
 .ov-stats b { font: 400 clamp(36px, 2.5vw, 48px)/1.15 var(--display); letter-spacing: -0.8px; }
 .ov-stats span { font-size: 15px; line-height: 1.5; color: rgba(0,0,0,.65); }
+@media (max-width: 640px) { .ov-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; } }
 
 .marquee { background: var(--accent); overflow: hidden; padding: 33.5px 0; }
 .marquee__track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
@@ -32,7 +33,7 @@
 .tile:hover .tile__arrow { transform: rotate(45deg); }
 .tile__bottom { display: flex; flex-direction: column; gap: 10px; }
 .tile__bottom p:not(.tile__tags) { font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.85); }
-.tile__tags { font-size: 15px; line-height: 1.5; width: fit-content; }
+.tile__tags { font-size: 15px; line-height: 1.5; width: fit-content; color: #ff8c5a; /* solid: the gradient's dark-red end faded the last tag on black */ }
 @media (max-width: 1024px) { .tiles__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px)  { .tiles__grid { grid-template-columns: 1fr; } .tile { height: 480px; padding: 24px; } }
 

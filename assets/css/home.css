@@ -32,7 +32,7 @@
 .wa { position: fixed; z-index: 40; right: 115px; bottom: 56px; color: var(--white); display: flex; align-items: center; gap: 9px; padding: 8px 12px; border-radius: 30px;
   background: rgba(0,0,0,.12); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); font-size: 18px; line-height: 1.55; text-transform: capitalize; white-space: nowrap; }
 /* sticky: once past the hero it sits over white/dark sections, so it goes solid to stay readable */
-.wa.is-stuck { background: rgba(22,22,22,.88); }
+.wa.is-stuck { background: rgba(22,22,22,.88); font-size: 0; gap: 0; padding: 6px; right: 24px; bottom: 24px; } /* past the hero: round icon in the corner so it clears the card titles and buttons */
 .wa__icon { width: 35px; height: 35px; display: grid; place-items: center; background: url("/eightysix-media-website/assets/img/home/icons/wa-bg.png") center / 100% 100%; }
 .wa__icon img { width: 24.9px; height: 25px; }
 
@@ -68,12 +68,15 @@
 /* 4. clients */
 .clients { padding: 80px var(--gx); display: flex; flex-direction: column; align-items: center; gap: 66px; }
 .clients .h2 { text-align: center; }
-.clients__rows { width: 100%; display: flex; flex-direction: column; gap: 33px; }
-.clients__row { position: relative; display: flex; justify-content: space-between; align-items: center; }
-.clients__row img { width: clamp(72px, 7.8vw, 150px); height: auto; aspect-ratio: 1; object-fit: cover; }
-.clients__row::before, .clients__row::after { content: ""; position: absolute; top: 0; bottom: 0; width: 99px; pointer-events: none; }
-.clients__row::before { left: 0; background: linear-gradient(90deg, #fff 23.08%, rgba(255,255,255,0) 100%); }
-.clients__row::after { right: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, #fff 76.92%); }
+/* paged logo grid: 6 x 2 per page (3 x 3 on phones), arrows scroll one page; no edge fades so every logo stays readable */
+.clients__wrap { width: 100%; display: flex; align-items: center; gap: 24px; }
+.clients__track { --cols: 6; --rows: 2; --gap: 24px; flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto);
+  grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); gap: 33px var(--gap); justify-items: center;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.clients__track::-webkit-scrollbar { display: none; }
+.clients__track img { width: min(100%, 150px); height: auto; aspect-ratio: 1; object-fit: cover; }
+.clients__track img:nth-child(2n+1) { scroll-snap-align: start; }
+.clients__wrap .arrow-btn { flex: none; }
 
 /* 5. contact */
 .contact, .insights, .faq { background: var(--char); color: var(--white); }
@@ -151,8 +154,12 @@
   .services__head, .reel__head { flex-direction: column; align-items: flex-start; }
   .svc { flex-basis: 280px; height: 460px; }
   .clients { gap: 40px; }
-  .clients__row { flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .clients__row::before, .clients__row::after { display: none; }
+  .clients__wrap { gap: 8px; }
+  .clients__wrap .arrow-btn { width: 40px; height: 40px; }
+  .clients__wrap .arrow-btn img { width: 18px; height: 18px; }
+  .clients__track { --cols: 3; --rows: 3; --gap: 12px; row-gap: 12px; }
+  .clients__track img:nth-child(2n+1) { scroll-snap-align: none; }
+  .clients__track img:nth-child(3n+1) { scroll-snap-align: start; }
   .contact__card { padding: 20px; }
   .form__grid { grid-template-columns: 1fr; gap: 16px; }
   .insights__grid { grid-template-columns: 1fr; grid-template-rows: none; }

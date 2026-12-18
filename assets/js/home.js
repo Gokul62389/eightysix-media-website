@@ -26,6 +26,10 @@ const step = () => track.firstElementChild.offsetWidth + 24; // one card + gap
 prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
 next.addEventListener('click', () => track.scrollBy({ left: step() }));
 
+/* ---------- client logos: arrows page through the grid ---------- */
+const logos = $('#clients-track');
+document.querySelectorAll('[data-clients]').forEach((b) => b.addEventListener('click', () => logos.scrollBy({ left: b.dataset.clients * logos.clientWidth })));
+
 /* ---------- showreel: plays muted while on screen, pauses when scrolled away ---------- */
 const video = $('.reel__frame video');
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
