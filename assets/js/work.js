@@ -1,8 +1,11 @@
-// Work page enquiry form: no backend yet, so confirm in place.
+// Work page enquiry form: no backend yet, so like the home and contact forms it opens the visitor's email app with the details filled in
 document.querySelectorAll('[data-touch]').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault();
+  if (!f.reportValidity()) return;
+  const v = n => f.elements[n].value.trim();
+  const body = `Hi Eighty Six Media,\n\nI'd like to talk about a project.\n\nName: ${v('first')} ${v('last')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nCity: ${v('city')}\n`;
+  location.href = `mailto:ahlan@eightysixmedia.ae?subject=${encodeURIComponent('New enquiry from ' + v('first'))}&body=${encodeURIComponent(body)}`;
   f.querySelector('.touch__done').hidden = false;
-  f.reset();
 }));
 
 // "Trusted by" logos: two marquee rows moving in opposite directions.

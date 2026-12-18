@@ -14,9 +14,13 @@ document.querySelectorAll('[data-carousel]').forEach(root => {
   update();
 });
 
+// no backend yet: like the home and contact forms, open the visitor's email app with the details filled in
 document.querySelectorAll('[data-touch]').forEach(form => form.addEventListener('submit', e => {
   e.preventDefault();
-  const done = form.querySelector('.s-touch__done');
-  done.hidden = false;
-  form.reset();
+  if (!form.reportValidity()) return;
+  const v = n => form.elements[n].value.trim();
+  const page = document.querySelector('h1')?.textContent.trim().replace(/\s+/g, ' ') || 'Services';
+  const body = `Hi Eighty Six Media,\n\nI'd like to talk about ${page}.\n\nName: ${v('first')} ${v('last')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nCity: ${v('city')}\n`;
+  location.href = `mailto:ahlan@eightysixmedia.ae?subject=${encodeURIComponent('New enquiry from ' + v('first'))}&body=${encodeURIComponent(body)}`;
+  form.querySelector('.s-touch__done').hidden = false;
 }));

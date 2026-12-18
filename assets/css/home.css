@@ -68,7 +68,7 @@
 .reel, .clients { margin-top: -4px; } /* Figma frames overlap by 4px */
 .reel { padding: 80px var(--gx); display: flex; flex-direction: column; gap: 80px; }
 .reel__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
-.reel__sub { font-size: 18px; line-height: 1.55; color: var(--char); text-transform: capitalize; }
+.reel__sub { font-size: 18px; line-height: 1.55; color: var(--char); }
 .reel__frame { position: relative; height: clamp(320px, 44.8vw, 860px); border-radius: 24px; overflow: hidden; background: #000; }
 .reel__frame video { width: 100%; height: 100%; object-fit: cover; }
 
@@ -136,7 +136,7 @@
 .qa[open] summary { color: var(--orange); }
 .qa[open] summary::after { background-image: url("/eightysix-media-website/assets/img/home/icons/circle-chev-orange.svg"); scale: 1 -1; }
 .qa summary:hover { color: var(--orange); }
-.qa p { max-width: 903px; margin-top: 15px; font-size: 18px; line-height: 1.55; text-transform: capitalize; }
+.qa p { max-width: 903px; margin-top: 15px; font-size: 18px; line-height: 1.55; }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1280px) {
