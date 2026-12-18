@@ -145,6 +145,7 @@
   .hero__scroll { display: none; }
   .services, .reel, .clients, .contact, .insights, .faq { padding-block: 56px; }
   .services, .reel { gap: 40px; }
+  .reel__frame { height: auto; aspect-ratio: 4 / 5; }
   .services__head, .reel__head { flex-direction: column; align-items: flex-start; }
   .svc { flex-basis: 280px; height: 460px; }
   .clients { gap: 40px; }
