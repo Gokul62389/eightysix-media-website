@@ -209,7 +209,7 @@
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && window.gsap && !reduce) {
     const cur = document.querySelector('.cursor'), label = cur.querySelector('.cursor__label');
     // cursor labels for cards on every page (the homepage sets its own in the markup)
-    const CARD_LABELS = { 'a.work-card, .rcard': 'View', '.card__link, .card__title a, .feat a': 'Read', '.s-card, .tile': 'Explore' };
+    const CARD_LABELS = { 'a.svc--case': 'View', 'a.svc': 'Explore', 'a.work-card, .rcard': 'View', '.card__link, .card__title a, .feat a': 'Read', '.s-card, .tile': 'Explore' };
     Object.entries(CARD_LABELS).forEach(([sel, text]) => document.querySelectorAll(sel).forEach(el => { el.dataset.cursor ||= text; }));
     document.documentElement.classList.add('has-cursor');
     const xTo = gsap.quickTo(cur, 'x', { duration: 0.22, ease: 'power3' });
@@ -224,6 +224,15 @@
       cur.classList.toggle('is-label', !!t?.dataset?.cursor);
       cur.classList.toggle('is-hover', !!t && !t.dataset.cursor);
       if (t?.dataset?.cursor) label.textContent = t.dataset.cursor;
+    });
+    // big photo cards answer the cursor: the photo zooms a touch and leans toward the pointer
+    document.querySelectorAll('a.svc, a.s-card').forEach((card) => {
+      const img = card.querySelector(':scope > img');
+      if (!img) return;
+      const ix = gsap.quickTo(img, 'x', { duration: 0.8, ease: 'power3' }), iy = gsap.quickTo(img, 'y', { duration: 0.8, ease: 'power3' });
+      card.addEventListener('pointerenter', () => gsap.to(img, { scale: 1.08, duration: 0.9, ease: 'power3' }));
+      card.addEventListener('pointermove', (e) => { const r = card.getBoundingClientRect(); ix((e.clientX - r.left - r.width / 2) * 0.05); iy((e.clientY - r.top - r.height / 2) * 0.05); });
+      card.addEventListener('pointerleave', () => { ix(0); iy(0); gsap.to(img, { scale: 1, duration: 0.9, ease: 'power3' }); });
     });
     // buttons lean toward the pointer
     document.querySelectorAll('.btn, .arrow-btn, .nav__menu, .subscribe button').forEach(m => m.classList.add('magnetic'));

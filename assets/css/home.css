@@ -174,3 +174,13 @@
   .post { min-height: 360px; }
   .post--big { grid-row: auto; padding: 32px; min-height: 480px; }
 }
+
+/* "Scroll down" hint: the arrow drifts down and fades, then starts again; the text stays still */
+.motion .hero__scroll img { animation: scroll-hint 2.4s cubic-bezier(.45, 0, .2, 1) infinite; }
+@keyframes scroll-hint {
+  0%   { translate: 0 -4px; opacity: 0; }
+  25%  { opacity: 1; }
+  70%  { translate: 0 6px; opacity: 1; }
+  100% { translate: 0 10px; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .motion .hero__scroll img { animation: none; } }
