@@ -62,11 +62,17 @@
     const fold = innerHeight * 0.92;
     const rise = (el, delay) => {
       el.classList.add('is-in');
-      const o = { duration: 750, delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' };
-      el.animate([{ opacity: 0, translate: '0 18px', offset: 0 }], o); // offset 0: a lone keyframe is the start, the element's own style the end
-      // photos settle from a slight zoom inside their frame; the section kicker's line draws in after its text
-      const img = el.matches('img, video') ? null : el.querySelector('.media img, .media video, :scope > img:first-child');
-      img?.animate([{ scale: 1.08, offset: 0 }], { ...o, duration: 1200 });
+      const o = { duration: 1000, delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' };
+      // offset 0: a lone keyframe is the START, the element's own style the end
+      const img = el.matches('img, video') ? el : el.querySelector('.media img, .media video, :scope > img, :scope > picture img');
+      if (img) {
+        // photos and cards open upward out of their frame while the photo settles from a zoom
+        el.animate([{ clipPath: 'inset(22% 0% 0% 0% round 24px)', opacity: 0.4, translate: '0 40px', offset: 0 }, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }], { ...o, duration: 1300 });
+        if (img !== el) img.animate([{ scale: 1.18, offset: 0 }], { ...o, duration: 1600 });
+      } else {
+        el.animate([{ opacity: 0, translate: '0 48px', offset: 0 }], o);
+      }
+      // the section kicker's line draws in after its text
       if (el.classList.contains('kicker')) try { el.animate([{ transform: 'scaleX(0)', transformOrigin: 'left' }, { transformOrigin: 'left' }], { ...o, delay: delay + 250, pseudoElement: '::after' }); } catch (e) {}
     };
     const io = new IntersectionObserver(entries => {
@@ -75,9 +81,9 @@
       hits.forEach((el, i) => {
         io.unobserve(el);
         if (el.getBoundingClientRect().bottom < 0) return el.classList.add('is-in'); // already scrolled past: just show it
-        rise(el, Math.min(i, 4) * 60); // stagger what arrives together, briefly
+        rise(el, Math.min(i, 5) * 100); // stagger what arrives together
       });
-    }, { rootMargin: '0px 0px 8% 0px' }); // start just before it enters, so nothing is ever blank on screen
+    }, { rootMargin: '0px 0px -12% 0px' }); // start once it's properly on screen, so the reveal is seen
     units.forEach(el => {
       if (el.getBoundingClientRect().top < fold && el.offsetParent) return; // already on screen: leave it
       el.setAttribute('data-reveal', ''); io.observe(el);

@@ -131,7 +131,11 @@
 .post__more { display: flex; align-items: center; gap: 10px; font-size: 18px; line-height: 1.55; }
 .post--big .post__more { margin-top: 16px; }
 .post__more img { rotate: -90deg; }
-.post:hover h3 { color: var(--orange); }
+/* hovering a news card answers on "Read More" (the title stays as it is) */
+.post__more { transition: color 300ms; }
+.post__more img { transition: translate 400ms var(--ease); }
+.post:hover .post__more { color: var(--orange); }
+.post:hover .post__more img { translate: 6px 0; }
 
 
 /* ---------- smaller screens ---------- */
