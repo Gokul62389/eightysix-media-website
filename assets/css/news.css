@@ -1,7 +1,7 @@
 /* News Room listing + article pages */
 
 /* ---------- listing ---------- */
-.nr { position: relative; padding-bottom: clamp(64px, 4.2vw, 80px); }
+.nr { position: relative; padding-bottom: var(--sec); }
 .nr__pattern { top: 140px; right: calc(var(--gx) - 40px); }
 @media (max-width: 900px) { .nr__pattern { display: none; } }
 .nr__head { display: flex; flex-direction: column; gap: 10px; max-width: 1361px; }
@@ -139,7 +139,7 @@ body:not(.nav-hidden) .tocbar { top: var(--nav-h, 136px); }
 @media (max-width: 900px) { .tocbar__next { display: none; } .tocbar__open { gap: 14px; padding: 14px 18px; } .tocbar__n { padding-right: 14px; } }
 
 /* ---------- latest ---------- */
-.latest { padding-block: clamp(64px, 4.2vw, 80px); }
+.latest { padding-block: var(--sec); }
 .latest .grid-3 { gap: 48px 34px; }
 .latest .card { gap: 32px; }
 .latest .card .media { aspect-ratio: 537 / 388; border-radius: 30px; }

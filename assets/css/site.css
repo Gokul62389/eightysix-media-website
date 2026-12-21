@@ -27,6 +27,7 @@
   --text: "Nunito Sans", system-ui, sans-serif;
   --gx: clamp(20px, 6.25vw, 120px);      /* 120px page gutter at 1920 */
   --max: 1680px;
+  --sec: 80px;                           /* vertical padding of every section: two neighbours sit 2 × --sec apart */
   --r: 24px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -212,27 +213,28 @@ html:not(.motion) .share__icons :hover, html:not(.motion) .trusted__row img:hove
 }
 
 /* ---------- phone readability (Dec 2026 mobile QC); desktop keeps the Figma styling. "body" prefix: page CSS loads after site.css ---------- */
-/* client logos (partials/clients.html): paged logo grid: 6 x 2 per page (3 x 3 on phones), arrows scroll one page; no edge fades so every logo stays readable */
-.clients__wrap { width: 100%; display: flex; align-items: center; gap: 24px; }
-.clients__track { --cols: 6; --rows: 2; --gap: 24px; flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto);
-  grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); gap: 33px var(--gap); justify-items: center;
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
-.clients__track::-webkit-scrollbar { display: none; }
-.clients__track img { width: min(100%, 150px); height: auto; aspect-ratio: 1; object-fit: cover; }
-.clients__track img:nth-child(2n+1) { scroll-snap-align: start; }
-.clients__wrap .arrow-btn { flex: none; }
+/* client logos (partials/clients.html): two rows drifting in opposite directions, pausing on hover.
+   Each row holds its logos twice, so sliding by half its width loops seamlessly.
+   The one looping animation the site keeps while the motion layer is off (client request); reduced-motion users get still, swipeable rows. */
+.clients__rows { --logo: 150px; --gap: 24px; width: 100%; display: flex; flex-direction: column; gap: 33px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.clients__row { overflow: hidden; }
+.clients__track { display: flex; width: max-content; }
+html .clients__track { animation: clients-drift 80s linear infinite !important; }
+html .clients__row--rev .clients__track { animation-direction: reverse !important; }
+.clients__rows:hover .clients__track { animation-play-state: paused !important; }
+.clients__set { display: flex; gap: var(--gap); padding-right: var(--gap); }
+.clients__set img { width: var(--logo); height: auto; aspect-ratio: 1; object-fit: cover; }
+@keyframes clients-drift { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { html .clients__track { animation: none !important; } .clients__row { overflow-x: auto; } }
 .arrow-btn { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; }
 .arrow-btn--prev { background: var(--grad); box-shadow: 0 1px 5.8px rgba(0,0,0,.12); }
 .arrow-btn--prev img { rotate: 90deg; }
 .arrow-btn--next { background: var(--grad); box-shadow: 0 1px 5.8px rgba(0,0,0,.12); }
 .arrow-btn--next img { rotate: -90deg; }
 @media (max-width: 767px) {
-  .clients__wrap { gap: 8px; }
-  .clients__wrap .arrow-btn { width: 40px; height: 40px; }
-  .clients__wrap .arrow-btn img { width: 18px; height: 18px; }
-  .clients__track { --cols: 3; --rows: 3; --gap: 12px; row-gap: 12px; }
-  .clients__track img:nth-child(2n+1) { scroll-snap-align: none; }
-  .clients__track img:nth-child(3n+1) { scroll-snap-align: start; }
+  :root { --sec: 56px; }
+  .clients__rows { --logo: 104px; --gap: 16px; gap: 20px; }
   /* Figma's Title Case reads slowly in full sentences on a small screen: show the copy as written */
   body .stat span, body .benefit, body .roles__card p, body .faq summary, body .faq details p, body .qa p, body .s-stat p, body .s-feature p, body .s-benefits h3, body .s-benefits p, body .s-faq__intro p, body .s-faq__list summary, body .s-faq__a, body .tile__bottom p:not(.tile__tags) { text-transform: none; }
   body .label { font-size: 14px; }

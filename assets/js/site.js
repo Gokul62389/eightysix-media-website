@@ -237,8 +237,3 @@ document.querySelectorAll('input[type="tel"]').forEach((input) => {
   const w = input.offsetWidth; input.placeholder = w > 300 ? 'Phone Number' : w > 200 ? 'Phone' : '';  // match the pill's text colour (light and dark forms)
 });
 
-// client logo grid (partials/clients.html): arrows page through it
-document.querySelectorAll('[data-clients]').forEach((b) => b.addEventListener('click', () => {
-  const logos = document.getElementById(b.getAttribute('aria-controls'));
-  logos.scrollBy({ left: b.dataset.clients * logos.clientWidth });
-}));
