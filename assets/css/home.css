@@ -29,7 +29,7 @@
 .hero__title { font: 700 clamp(36px, 3.34vw, 64px)/1.1 var(--text); letter-spacing: -1.5px; }
 .hero__scroll { position: absolute; z-index: 1; left: 50%; bottom: 47px; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 8px;
   font-size: 15px; line-height: 1.5; color: #000; opacity: .5; white-space: nowrap; }
-.wa { position: fixed; z-index: 40; right: 115px; bottom: 56px; color: var(--white); display: flex; align-items: center; gap: 9px; padding: 8px 12px; border-radius: 30px;
+.wa { position: fixed; z-index: 40; right: 115px; bottom: 56px; translate: 0 calc(-1 * var(--wa-lift, 0px)); /* lift (set in home.js, not transitioned so it keeps pace with scrolling) clears the slide dots */ color: var(--white); display: flex; align-items: center; gap: 9px; padding: 8px 12px; border-radius: 30px;
   background: rgba(0,0,0,.12); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); font-size: 18px; line-height: 1.55; text-transform: capitalize; white-space: nowrap; }
 .wa { transition: right 600ms var(--ease), bottom 600ms var(--ease), padding 600ms var(--ease), gap 600ms var(--ease), background-color 400ms, -webkit-backdrop-filter 400ms, backdrop-filter 400ms; }
 .wa__label { display: block; max-width: 160px; overflow: hidden; transition: max-width 600ms var(--ease), opacity 300ms; }
@@ -43,15 +43,18 @@
 .wa__icon { width: 35px; height: 35px; display: grid; place-items: center; background: url("/eightysix-media-website/assets/img/home/icons/wa-bg.png") center / 100% 100%; }
 .wa__icon img { width: 24.9px; height: 25px; }
 
+/* 1b. quote */
+.quote { padding: 96px var(--gx) 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+.quote__text { max-width: 1100px; font: 400 clamp(26px, 2.5vw, 44px)/1.2 var(--display); letter-spacing: -0.6px; }
+
 /* 2. services */
 .services { padding: 80px 0 80px var(--gx); display: flex; flex-direction: column; gap: 80px; overflow: hidden; }
 .services__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding-right: var(--gx); }
-.services__ctrl { display: flex; gap: 12px; }
-.arrow-btn { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; }
-.arrow-btn--prev { background: var(--white); filter: drop-shadow(0 1px 2.9px rgba(0,0,0,.12)); }
-.arrow-btn--prev img { rotate: 90deg; }
-.arrow-btn--next { background: var(--grad); box-shadow: 0 1px 5.8px rgba(0,0,0,.12); }
-.arrow-btn--next img { rotate: -90deg; }
+.services__stage { position: relative; }
+/* arrows sit on the carousel's left and right edges, vertically centred on the cards */
+.services__stage > .arrow-btn { position: absolute; z-index: 3; top: 50%; translate: 0 -50%; }
+.services__stage > .arrow-btn--prev { left: max(-32px, calc(8px - var(--gx))); }
+.services__stage > .arrow-btn--next { right: 24px; }
 .services__track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding-right: var(--gx); }
 .services__track::-webkit-scrollbar { display: none; }
 .svc { position: relative; flex: 0 0 380px; height: 620px; border-radius: 30px; overflow: hidden; padding: 32px; scroll-snap-align: start;
@@ -68,25 +71,26 @@
 .reel, .clients { margin-top: -4px; } /* Figma frames overlap by 4px */
 .reel { padding: 80px var(--gx); display: flex; flex-direction: column; gap: 80px; }
 .reel__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
-.reel__sub { font-size: 18px; line-height: 1.55; color: var(--char); }
 .reel__frame { position: relative; height: clamp(320px, 44.8vw, 860px); border-radius: 24px; overflow: hidden; background: #000; }
 .reel__frame video { width: 100%; height: 100%; object-fit: cover; }
 
 /* 4. clients */
 .clients { padding: 80px var(--gx); display: flex; flex-direction: column; align-items: center; gap: 66px; }
 .clients .h2 { text-align: center; }
-/* paged logo grid: 6 x 2 per page (3 x 3 on phones), arrows scroll one page; no edge fades so every logo stays readable */
-.clients__wrap { width: 100%; display: flex; align-items: center; gap: 24px; }
-.clients__track { --cols: 6; --rows: 2; --gap: 24px; flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto);
-  grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); gap: 33px var(--gap); justify-items: center;
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
-.clients__track::-webkit-scrollbar { display: none; }
-.clients__track img { width: min(100%, 150px); height: auto; aspect-ratio: 1; object-fit: cover; }
-.clients__track img:nth-child(2n+1) { scroll-snap-align: start; }
-.clients__wrap .arrow-btn { flex: none; }
+
+/* 4b. top case studies: services carousel with wider cards */
+.svc--case { flex-basis: 520px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 12px; }
+.svc__client { font: 700 14px/1.2 var(--text); letter-spacing: 2.5px; text-transform: uppercase; color: #ff8c5a; }
+.svc--case h3 { margin-bottom: 12px; font-size: 24px; line-height: 1.3; }
+
+/* 5b. careers */
+.careers { padding: 80px var(--gx); display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+.careers__body { flex: 0 1 640px; display: flex; flex-direction: column; gap: 32px; font-size: 22px; line-height: 1.5; }
+.careers__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+.careers__mail { font-size: 18px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; overflow-wrap: anywhere; }
 
 /* 5. contact */
-.contact, .insights, .faq { background: var(--char); color: var(--white); }
+.contact, .insights { background: var(--char); color: var(--white); }
 .contact { padding: 80px var(--gx); }
 .contact__card { display: flex; align-items: center; gap: clamp(48px, 8.3vw, 159px); padding: 48px; border-radius: 30px; background: var(--ink); }
 .contact__img { flex: 0 0 auto; width: clamp(320px, 34.8vw, 668px); height: 820px; object-fit: cover; border-radius: 30px; }
@@ -121,22 +125,6 @@
 .post__more img { rotate: -90deg; }
 .post:hover h3 { color: var(--orange); }
 
-/* 7. faq */
-.faq { padding: 80px var(--gx); display: flex; flex-direction: column; gap: 64px; }
-.faq__row { display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; }
-.faq__side { flex: 0 1 496px; display: flex; flex-direction: column; gap: 24px; }
-.faq__side h3 { font: 600 28px/1.25 var(--display-ext); letter-spacing: -0.3px; }
-.faq__side p { font-size: 22px; line-height: 1.5; }
-.faq__list { flex: 0 1 1080px; display: flex; flex-direction: column; }
-.qa { border-bottom: 1px solid var(--white); padding-block: 24px 23px; } /* Figma lines are 0-height */
-.qa:first-child { padding-top: 0; }
-.qa summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; list-style: none; cursor: pointer; font-size: 22px; line-height: 1.5; }
-.qa summary::-webkit-details-marker { display: none; }
-.qa summary::after { content: ""; flex: 0 0 24px; height: 24px; background: url("/eightysix-media-website/assets/img/home/icons/circle-chev-white.svg") center / 24px; }
-.qa[open] summary { color: var(--orange); }
-.qa[open] summary::after { background-image: url("/eightysix-media-website/assets/img/home/icons/circle-chev-orange.svg"); scale: 1 -1; }
-.qa summary:hover { color: var(--orange); }
-.qa p { max-width: 903px; margin-top: 15px; font-size: 18px; line-height: 1.55; }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1280px) {
@@ -147,30 +135,30 @@
   .contact__card { flex-direction: column; align-items: stretch; }
   .contact__img { width: 100%; height: 360px; }
   .contact__body { max-width: none; gap: 48px; }
-  .faq__row { flex-direction: column; }
-  .faq__side, .faq__list { flex-basis: auto; width: 100%; }
 }
 @media (max-width: 767px) {
   .hero__copy { top: auto; bottom: 120px; right: var(--gx); }
   .hero__title br { display: none; }
   .wa { right: var(--gx); bottom: 24px; }
   .hero__scroll { display: none; }
-  .services, .reel, .clients, .contact, .insights, .faq { padding-block: 56px; }
+  .services, .reel, .clients, .contact, .insights { padding-block: 56px; }
   .services, .reel { gap: 40px; }
   .reel__frame { height: auto; aspect-ratio: 4 / 5; }
   .services__head, .reel__head { flex-direction: column; align-items: flex-start; }
   .svc { flex-basis: 280px; height: 460px; }
+  .careers { padding-block: 56px; flex-direction: column; align-items: flex-start; gap: 32px; }
+  .careers__body { font-size: 18px; }
+  .svc--case { flex-basis: 300px; }
+  body .svc--case h3 { font-size: 20px; }
+  .cases .services__stage > .arrow-btn { top: 30%; }
+  .services__stage > .arrow-btn { width: 44px; height: 44px; }
+  .services__stage > .arrow-btn img { width: 18px; height: 18px; }
+  .services__stage > .arrow-btn--prev { left: 8px; }
+  .services__stage > .arrow-btn--next { right: 8px; }
   .clients { gap: 40px; }
-  .clients__wrap { gap: 8px; }
-  .clients__wrap .arrow-btn { width: 40px; height: 40px; }
-  .clients__wrap .arrow-btn img { width: 18px; height: 18px; }
-  .clients__track { --cols: 3; --rows: 3; --gap: 12px; row-gap: 12px; }
-  .clients__track img:nth-child(2n+1) { scroll-snap-align: none; }
-  .clients__track img:nth-child(3n+1) { scroll-snap-align: start; }
   .contact__card { padding: 20px; }
   .form__grid { grid-template-columns: 1fr; gap: 16px; }
   .insights__grid { grid-template-columns: 1fr; grid-template-rows: none; }
   .post { min-height: 360px; }
   .post--big { grid-row: auto; padding: 32px; min-height: 480px; }
-  .qa summary { font-size: 18px; }
 }

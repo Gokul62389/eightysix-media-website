@@ -20,15 +20,15 @@ const $ = (s, r = document) => r.querySelector(s);
   }
 }
 
-/* ---------- services carousel ---------- */
-const track = $('#svc-track'), prev = $('.arrow-btn--prev'), next = $('.arrow-btn--next');
-const step = () => track.firstElementChild.offsetWidth + 24; // one card + gap
-prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
-next.addEventListener('click', () => track.scrollBy({ left: step() }));
+/* ---------- services + case study carousels ---------- */
+// services and top case studies share this carousel
+document.querySelectorAll('.services__stage').forEach((stage) => {
+  const track = stage.querySelector('.services__track');
+  const step = () => track.firstElementChild.offsetWidth + 24; // one card + gap
+  stage.querySelector('.arrow-btn--prev').addEventListener('click', () => track.scrollBy({ left: -step() }));
+  stage.querySelector('.arrow-btn--next').addEventListener('click', () => track.scrollBy({ left: step() }));
+});
 
-/* ---------- client logos: arrows page through the grid ---------- */
-const logos = $('#clients-track');
-document.querySelectorAll('[data-clients]').forEach((b) => b.addEventListener('click', () => logos.scrollBy({ left: b.dataset.clients * logos.clientWidth })));
 
 /* ---------- showreel: plays muted while on screen, pauses when scrolled away ---------- */
 const video = $('.reel__frame video');
@@ -50,9 +50,16 @@ $('#contact-form').addEventListener('submit', (e) => {
 // WhatsApp pill is fixed on screen: dark backing when it sits below the hero, and it folds to the icon once the visitor scrolls
 const wa = document.querySelector('.wa'), hero = wa?.closest('section');
 if (wa && hero) {
+  const dots = hero.querySelector('.hero__dots');
   const onScroll = () => {
     wa.classList.toggle('is-solid', hero.getBoundingClientRect().bottom < innerHeight - 40);
     wa.classList.toggle('is-stuck', scrollY > 80);
+    // on screens where the hero ends near the bottom edge, the slide dots land in the button's spot: lift it just above them
+    const d = dots.getBoundingClientRect();
+    const base = wa.classList.contains('is-stuck') || matchMedia('(max-width: 767px)').matches ? 24 : 56; // the CSS bottom offsets
+    const btnBottom = innerHeight - base, btnTop = btnBottom - wa.offsetHeight;
+    const lift = d.bottom > btnTop - 12 && d.top < btnBottom + 12 ? btnBottom - d.top + 12 : 0;
+    wa.style.setProperty('--wa-lift', `${Math.max(0, Math.ceil(lift))}px`);
   };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
 }

@@ -81,6 +81,9 @@
   // filter chips: <div data-filter="#target"> chips with data-value; items carry data-cat="a b"
   document.querySelectorAll('[data-filter]').forEach(bar => {
     const target = document.querySelector(bar.dataset.filter);
+    // hide categories with nothing in them; they come back by themselves once an item carries that category
+    const cats = new Set([...target.querySelectorAll('[data-cat]')].flatMap(it => it.dataset.cat.split(' ')));
+    bar.querySelectorAll('.chip').forEach(c => { c.hidden = c.dataset.value !== 'all' && !cats.has(c.dataset.value); });
     bar.addEventListener('click', e => {
       const chip = e.target.closest('.chip');
       if (!chip) return;
@@ -233,3 +236,9 @@ document.querySelectorAll('input[type="tel"]').forEach((input) => {
   // the picker takes the left of the pill, so shorten the placeholder to what fits
   const w = input.offsetWidth; input.placeholder = w > 300 ? 'Phone Number' : w > 200 ? 'Phone' : '';  // match the pill's text colour (light and dark forms)
 });
+
+// client logo grid (partials/clients.html): arrows page through it
+document.querySelectorAll('[data-clients]').forEach((b) => b.addEventListener('click', () => {
+  const logos = document.getElementById(b.getAttribute('aria-controls'));
+  logos.scrollBy({ left: b.dataset.clients * logos.clientWidth });
+}));

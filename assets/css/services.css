@@ -13,13 +13,6 @@
 .ov-stats span { font-size: 15px; line-height: 1.5; color: rgba(0,0,0,.65); }
 @media (max-width: 640px) { .ov-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; } }
 
-.marquee { background: var(--accent); overflow: hidden; padding: 33.5px 0; }
-.marquee__track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
-.marquee__track ul { display: flex; align-items: center; gap: 28px; padding-right: 28px; }
-.marquee li { display: flex; align-items: center; gap: 28px; font: 600 28px/1.25 var(--display-ext); letter-spacing: -0.3px; color: #000; white-space: nowrap; text-transform: uppercase; }
-.marquee li::after { content: ""; width: 22px; height: 22px; background: url("/eightysix-media-website/assets/img/services/star.svg") center/contain no-repeat; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
 
 .tiles { background: #000; padding-block: clamp(64px, 5.2vw, 100px) clamp(72px, 6.25vw, 120px); }
 .tiles__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -56,6 +49,9 @@
 /* SMM frame only: 104px white under the hero, 80px around the feature row */
 .s-intro--gap { padding-top: clamp(64px, 9.6vw, 184px); }
 .s-intro--gap .s-features { padding-block: clamp(24px, 4.2vw, 80px); }
+.s-intro--gap .s-features { flex-wrap: wrap; row-gap: 48px; } /* SMM + Campaigns has six features: two rows */
+.s-intro--feat4 .s-features { flex-wrap: wrap; justify-content: flex-start; row-gap: 48px; } /* Web & Software has seven: rows of four */
+.s-intro--feat4 .s-feature { flex: 0 1 calc((100% - 120px) / 4); }
 .s-feature { flex: 0 1 521px; display: flex; gap: 30px; align-items: flex-start; }
 .s-feature img { width: 33px; height: 33px; flex: none; object-fit: contain; }
 .s-feature h3 { font: 400 22px/1.5 var(--text); color: var(--orange); margin-bottom: 7px; }

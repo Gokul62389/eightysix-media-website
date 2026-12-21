@@ -211,9 +211,29 @@ html:not(.motion) .share__icons :hover, html:not(.motion) .trusted__row img:hove
 }
 
 /* ---------- phone readability (Dec 2026 mobile QC); desktop keeps the Figma styling. "body" prefix: page CSS loads after site.css ---------- */
+/* client logos (partials/clients.html): paged logo grid: 6 x 2 per page (3 x 3 on phones), arrows scroll one page; no edge fades so every logo stays readable */
+.clients__wrap { width: 100%; display: flex; align-items: center; gap: 24px; }
+.clients__track { --cols: 6; --rows: 2; --gap: 24px; flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto);
+  grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); gap: 33px var(--gap); justify-items: center;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.clients__track::-webkit-scrollbar { display: none; }
+.clients__track img { width: min(100%, 150px); height: auto; aspect-ratio: 1; object-fit: cover; }
+.clients__track img:nth-child(2n+1) { scroll-snap-align: start; }
+.clients__wrap .arrow-btn { flex: none; }
+.arrow-btn { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; }
+.arrow-btn--prev { background: var(--grad); box-shadow: 0 1px 5.8px rgba(0,0,0,.12); }
+.arrow-btn--prev img { rotate: 90deg; }
+.arrow-btn--next { background: var(--grad); box-shadow: 0 1px 5.8px rgba(0,0,0,.12); }
+.arrow-btn--next img { rotate: -90deg; }
 @media (max-width: 767px) {
+  .clients__wrap { gap: 8px; }
+  .clients__wrap .arrow-btn { width: 40px; height: 40px; }
+  .clients__wrap .arrow-btn img { width: 18px; height: 18px; }
+  .clients__track { --cols: 3; --rows: 3; --gap: 12px; row-gap: 12px; }
+  .clients__track img:nth-child(2n+1) { scroll-snap-align: none; }
+  .clients__track img:nth-child(3n+1) { scroll-snap-align: start; }
   /* Figma's Title Case reads slowly in full sentences on a small screen: show the copy as written */
-  body .stat span, body .benefit, body .roles__card p, body .faq summary, body .faq details p, body .reel__sub, body .qa p, body .s-stat p, body .s-feature p, body .s-benefits h3, body .s-benefits p, body .s-faq__intro p, body .s-faq__list summary, body .s-faq__a, body .tile__bottom p:not(.tile__tags) { text-transform: none; }
+  body .stat span, body .benefit, body .roles__card p, body .faq summary, body .faq details p, body .qa p, body .s-stat p, body .s-feature p, body .s-benefits h3, body .s-benefits p, body .s-faq__intro p, body .s-faq__list summary, body .s-faq__a, body .tile__bottom p:not(.tile__tags) { text-transform: none; }
   body .label { font-size: 14px; }
   /* white headlines over pale photos */
   body .hero__copy, body .cs-hero__txt h1 { text-shadow: 0 1px 16px rgba(0,0,0,.45); }

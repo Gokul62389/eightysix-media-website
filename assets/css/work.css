@@ -45,18 +45,6 @@
 
 .trusted { padding-block: 80px; display: flex; flex-direction: column; align-items: center; gap: 66px; }
 .trusted .h2 { text-align: center; }
-.trusted__rows { width: 100%; overflow: hidden; display: flex; flex-direction: column; gap: 33px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 23px, #000 99px, #000 calc(100% - 99px), transparent calc(100% - 23px));
-          mask-image: linear-gradient(90deg, transparent 23px, #000 99px, #000 calc(100% - 99px), transparent calc(100% - 23px)); }
-.trusted__row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.trusted__row img { width: clamp(88px, 7.8vw, 150px); aspect-ratio: 1; object-fit: cover; mix-blend-mode: multiply; }
-/* marquee (set up by work.js): each row holds its logos twice and slides by half its width for a seamless loop */
-.trusted__row.is-marquee { flex-wrap: nowrap; justify-content: flex-start; gap: 0; width: max-content; animation: trusted-slide var(--dur, 75s) linear infinite; }
-.trusted__row.is-marquee:nth-child(2) { animation-direction: reverse; }
-.trusted__row.is-marquee img { margin-right: clamp(40px, 5vw, 96px); transition: transform 500ms var(--ease); }
-.trusted__row.is-marquee img:hover { transform: translateY(-6px) scale(1.08); }
-@keyframes trusted-slide { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .trusted__row.is-marquee { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } }
 
 .touch { padding-block: 80px; }
 .touch__box { background: var(--ink); color: var(--white); border-radius: 30px; padding: 48px; display: grid; grid-template-columns: 668fr 757fr; gap: clamp(40px, 8.3vw, 159px); align-items: center; }
@@ -136,7 +124,6 @@
   .touch fieldset { grid-template-columns: 1fr; }
   .cs-meta { grid-template-columns: 1fr; }
   .cs-img--pair { grid-template-columns: 1fr; }
-  .trusted__row { justify-content: center; }
 }
 .cs-meta > dl { display: contents; }
 @media (max-width: 640px) {
@@ -147,8 +134,3 @@
 }
 /* Figma "BD Megatoya Extended Semi Bold" (Grubz intro label) */
 .cs-row__label--ext { font-family: var(--display-ext); font-weight: 600; }
-@media (max-width: 600px) {
-  .trusted__rows { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
-                           mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%); }
-  .trusted__row.is-marquee img { width: 76px; margin-right: 32px; }
-}

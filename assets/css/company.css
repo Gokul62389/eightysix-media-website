@@ -15,11 +15,13 @@
 .split-hero__img::after { content: ""; position: absolute; inset: 0; }
 /* Figma's text box wraps a touch narrower than 760px in the browser; 750 reproduces its line breaks */
 .split-hero--about h1 { max-width: 750px; }
+.split-hero--about .split-hero__img img { object-position: 78% center; } /* landscape photo in a portrait panel: keep rider and horse head */
 .split-hero--about .split-hero__img::after { background: linear-gradient(to bottom, rgba(255,255,255,0) 49.6%, #fff 99%); }
 .split-hero--careers .split-hero__img::after { background: rgba(0,0,0,.2); }
 @media (max-width: 900px) {
   .split-hero { grid-template-columns: 1fr; min-height: 0; }
   .split-hero__img { order: -1; height: 70vh; min-height: 420px; }
+  .split-hero--about .split-hero__img img { object-position: 62% center; }
   .split-hero__text { padding-top: 40px; padding-bottom: 64px; }
 }
 

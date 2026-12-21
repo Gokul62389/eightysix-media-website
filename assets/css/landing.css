@@ -15,8 +15,6 @@
 
 .lp-trusted { padding-block: clamp(64px, 6.25vw, 120px) 40px; display: flex; flex-direction: column; align-items: center; gap: 48px; }
 .lp-trusted .h2 { text-align: center; }
-.lp-trusted__logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; }
-.lp-trusted__logos img { width: clamp(80px, 7.8vw, 150px); aspect-ratio: 1; object-fit: cover; mix-blend-mode: multiply; }
 
 .s-touch textarea { width: 100%; min-height: 140px; padding: 18px 30px; border: 0; border-radius: 30px; background: #1e1e1e; color: var(--white); font: 18px/1.5 inherit; font-family: inherit; resize: vertical; outline: 0; }
 .s-touch textarea::placeholder { color: #757575; }
