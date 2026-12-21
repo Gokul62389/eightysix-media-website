@@ -19,7 +19,7 @@
 .hero__img { object-position: var(--fx, 50%) 50%; }
 .hero__img:first-child { object-position: var(--fx, 50%) 0; }
 .hero__dots { position: absolute; z-index: 2; right: var(--gx); bottom: 47px; display: flex; gap: 10px; }
-.hero__dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgba(22,22,22,.3); cursor: pointer; }
+.hero__dots button { width: 10px; height: 10px; box-sizing: content-box; padding: 5px; margin: -5px; background-clip: content-box; /* 20px tap area, same 10px dot */ border: 0; border-radius: 50%; background: rgba(22,22,22,.3); cursor: pointer; }
 .hero__dots button[aria-current="true"] { background: var(--accent); }
 /* Figma blends transparent-black → white unpremultiplied, which greys the middle; these stops reproduce that */
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -87,6 +87,9 @@
 .careers { padding: 80px var(--gx); display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
 .careers__body { flex: 0 1 640px; display: flex; flex-direction: column; gap: 32px; font-size: 22px; line-height: 1.5; }
 .careers__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+.careers .sec-title { flex: none; } /* never squeeze the label and heading */
+.careers .kicker { white-space: nowrap; }
+@media (max-width: 1024px) { .careers { flex-direction: column; align-items: flex-start; gap: 32px; } .careers__body { flex-basis: auto; } }
 .careers__mail { font-size: 18px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; overflow-wrap: anywhere; }
 
 /* 5. contact */
@@ -132,6 +135,8 @@
   .insights__grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 1024px) {
+  .post--big { padding: 32px 32px 62px; } /* half-width column: give the headline room */
+  .post--big h3 { font-size: 24px; }
   .contact__card { flex-direction: column; align-items: stretch; }
   .contact__img { width: 100%; height: 360px; }
   .contact__body { max-width: none; gap: 48px; }

@@ -118,7 +118,7 @@
 .s-faq__list details { border-bottom: 1px solid var(--char); padding-block: 32px; }
 .s-faq__list details:first-child { padding-top: 0; }
 .s-faq__list details:last-child { border-bottom: 0; padding-bottom: 0; }
-.s-faq__list summary { display: flex; justify-content: space-between; gap: 24px; cursor: pointer; list-style: none; font-size: 18px; line-height: 1.55; color: var(--char); text-transform: capitalize; transition: color 300ms; }
+.s-faq__list summary { display: flex; justify-content: space-between; gap: 24px; cursor: pointer; list-style: none; font-size: 18px; line-height: 1.55; color: var(--char); transition: color 300ms; }
 .s-faq__list summary::-webkit-details-marker { display: none; }
 .s-faq__list summary::after { content: ""; flex: none; width: 24px; height: 24px; background: currentColor; -webkit-mask: url("/eightysix-media-website/assets/img/services/faq-chevron.svg") center/contain no-repeat; mask: url("/eightysix-media-website/assets/img/services/faq-chevron.svg") center/contain no-repeat; transition: transform 400ms var(--ease); }
 .s-faq__list details[open] summary { color: var(--orange); }
