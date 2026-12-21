@@ -62,18 +62,22 @@
     const fold = innerHeight * 0.92;
     const rise = (el, delay) => {
       el.classList.add('is-in');
-      const o = { duration: 1100, delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' };
-      el.animate([{ opacity: 0, translate: '0 28px' }], o);
+      const o = { duration: 750, delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' };
+      el.animate([{ opacity: 0, translate: '0 18px', offset: 0 }], o); // offset 0: a lone keyframe is the start, the element's own style the end
       // photos settle from a slight zoom inside their frame; the section kicker's line draws in after its text
       const img = el.matches('img, video') ? null : el.querySelector('.media img, .media video, :scope > img:first-child');
-      img?.animate([{ scale: 1.12 }], { ...o, duration: 1600 });
+      img?.animate([{ scale: 1.08, offset: 0 }], { ...o, duration: 1200 });
       if (el.classList.contains('kicker')) try { el.animate([{ transform: 'scaleX(0)', transformOrigin: 'left' }, { transformOrigin: 'left' }], { ...o, delay: delay + 250, pseudoElement: '::after' }); } catch (e) {}
     };
     const io = new IntersectionObserver(entries => {
       const hits = entries.filter(en => en.isIntersecting).map(en => en.target);
       hits.sort((a, b) => { const r = a.getBoundingClientRect(), s = b.getBoundingClientRect(); return r.top - s.top || r.left - s.left; });
-      hits.forEach((el, i) => { io.unobserve(el); rise(el, Math.min(i, 6) * 90); }); // stagger what arrives together
-    }, { rootMargin: '0px 0px -10% 0px' });
+      hits.forEach((el, i) => {
+        io.unobserve(el);
+        if (el.getBoundingClientRect().bottom < 0) return el.classList.add('is-in'); // already scrolled past: just show it
+        rise(el, Math.min(i, 4) * 60); // stagger what arrives together, briefly
+      });
+    }, { rootMargin: '0px 0px 8% 0px' }); // start just before it enters, so nothing is ever blank on screen
     units.forEach(el => {
       if (el.getBoundingClientRect().top < fold && el.offsetParent) return; // already on screen: leave it
       el.setAttribute('data-reveal', ''); io.observe(el);
@@ -91,7 +95,7 @@
         const r = img.parentElement.getBoundingClientRect();
         if (r.bottom < 0 || r.top > innerHeight) return;
         const p = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight + r.height); // -0.5 … 0.5 across the screen
-        img.style.translate = `0 ${(p * -r.height * 0.12).toFixed(1)}px`;
+        img.style.translate = `0 ${(p * -r.height * 0.08).toFixed(1)}px`; // stays inside the 1.1 zoom's 5% margin
       });
       lenis ? lenis.on('scroll', move) : addEventListener('scroll', move, { passive: true });
       move();
