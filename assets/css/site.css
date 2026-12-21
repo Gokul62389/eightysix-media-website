@@ -158,8 +158,8 @@ a.work-card:hover .work-title, .rcard:hover .work-title, .card:hover .card__titl
 .totop { display: inline-flex; align-items: center; gap: 8px; color: var(--white); }
 
 /* ---------- reveal ---------- */
-.motion [data-reveal] { opacity: 0; transform: translateY(32px); }
-.motion [data-reveal].is-in { opacity: 1; transform: none; transition: opacity 900ms var(--ease), transform 1100ms var(--ease); }
+/* site.js tags content below the first screen and fades/rises it in, in reading order, as it scrolls into view */
+.motion [data-reveal]:not(.is-in) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { opacity: 1; transform: none; }
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
@@ -182,14 +182,48 @@ html.pt-in .pt__mark { opacity: 1; }
 
 /* ---------- cursor ---------- */
 .cursor {
-  position: fixed; left: 0; top: 0; z-index: 400; width: 14px; height: 14px; margin: -7px 0 0 -7px;
-  border-radius: 50%; background: var(--accent); pointer-events: none;
-  display: grid; place-items: center; transition: width 400ms var(--ease), height 400ms var(--ease), margin 400ms var(--ease), background-color 300ms;
+  position: fixed; left: 0; top: 0; z-index: 400; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); pointer-events: none; opacity: 0;
+  display: grid; place-items: center;
+  transition: width 500ms var(--ease), height 500ms var(--ease), margin 500ms var(--ease), background-color 300ms, scale 300ms var(--ease), opacity 300ms;
 }
+.cursor.is-on { opacity: 1; }
 .cursor__label { font: 700 13px var(--text); color: var(--white); opacity: 0; transition: opacity 200ms; white-space: nowrap; }
-.cursor.is-label { width: 96px; height: 96px; margin: -48px 0 0 -48px; }
-.cursor.is-label .cursor__label { opacity: 1; }
-.cursor.is-hover { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: rgba(255, 68, 12, 0.25); }
+.cursor.is-label { width: 96px; height: 96px; margin: -48px 0 0 -48px; background: var(--grad); box-shadow: none; }
+.cursor.is-label .cursor__label { opacity: 1; transition-delay: 120ms; }
+.cursor.is-hover { width: 48px; height: 48px; margin: -24px 0 0 -24px; background: rgba(255, 68, 12, 0.08); }
+.cursor.is-down { scale: .8; }
+.cursor.is-text { opacity: 0; }
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor :is(input, textarea, select, [contenteditable]) { cursor: auto !important; }
+html.has-cursor :is(input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea) { cursor: text !important; }
+
+/* ---------- small things that make it feel handled ---------- */
+::selection { background: var(--accent); color: var(--white); }
+.footer__cols a, .more { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color 300ms, background-size 500ms var(--ease); }
+.footer__cols a:hover { background-size: 100% 1px; }
+.arrow-btn { transition: scale 400ms var(--ease), box-shadow 400ms var(--ease), opacity 300ms; }
+.arrow-btn:hover { scale: 1.08; box-shadow: 0 8px 24px rgba(240, 78, 48, .35); }
+.arrow-btn img { transition: translate 400ms var(--ease); }
+.arrow-btn--next:hover img { translate: 3px 0; }
+.arrow-btn--prev:hover img { translate: -3px 0; }
+.arrow-btn:active { scale: .94; }
+.btn { transition: background-position 600ms var(--ease), transform 400ms var(--ease), box-shadow 400ms var(--ease), color 300ms; }
+.btn:not(.btn--outline):hover { box-shadow: 0 10px 28px rgba(240, 78, 48, .3); }
+/* accordions open and close smoothly where the browser can animate to auto height */
+@supports selector(::details-content) {
+  .motion { interpolate-size: allow-keywords; }
+  .motion details::details-content { height: 0; overflow: clip; opacity: 0; transition: height 600ms var(--ease), opacity 400ms, content-visibility 600ms allow-discrete; }
+  .motion details[open]::details-content { height: auto; opacity: 1; }
+}
+/* phone menu: fades in, links rise one after another */
+.motion .menu:not([hidden]) { animation: menu-in 400ms ease both; }
+.motion .menu:not([hidden]) a { animation: menu-link 800ms var(--ease) both; }
+.motion .menu a:nth-child(2) { animation-delay: 50ms; } .motion .menu a:nth-child(3) { animation-delay: 100ms; }
+.motion .menu a:nth-child(4) { animation-delay: 150ms; } .motion .menu a:nth-child(5) { animation-delay: 200ms; }
+.motion .menu a:nth-child(6) { animation-delay: 250ms; }
+@keyframes menu-in { from { opacity: 0; } }
+@keyframes menu-link { from { opacity: 0; translate: 0 24px; } }
 @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
 
 /* motion layer off (window.MOTION in head.html): no looping animations or hover zooms, the page sits as designed */
@@ -213,7 +247,7 @@ html:not(.motion) .share__icons :hover, html:not(.motion) .trusted__row img:hove
 }
 
 /* ---------- phone readability (Dec 2026 mobile QC); desktop keeps the Figma styling. "body" prefix: page CSS loads after site.css ---------- */
-/* client logos (partials/clients.html): two rows drifting in opposite directions, pausing on hover.
+/* client logos (partials/clients.html): two rows drifting in opposite directions, slowing on hover (site.js).
    Each row holds its logos twice, so sliding by half its width loops seamlessly.
    The one looping animation the site keeps while the motion layer is off (client request); reduced-motion users get still, swipeable rows. */
 .clients__rows { --logo: 150px; --gap: 24px; width: 100%; display: flex; flex-direction: column; gap: 33px;
@@ -222,7 +256,6 @@ html:not(.motion) .share__icons :hover, html:not(.motion) .trusted__row img:hove
 .clients__track { display: flex; width: max-content; }
 html .clients__track { animation: clients-drift 80s linear infinite !important; }
 html .clients__row--rev .clients__track { animation-direction: reverse !important; }
-.clients__rows:hover .clients__track { animation-play-state: paused !important; }
 .clients__set { display: flex; gap: var(--gap); padding-right: var(--gap); }
 .clients__set img { width: var(--logo); height: auto; aspect-ratio: 1; object-fit: cover; }
 @keyframes clients-drift { to { transform: translateX(-50%); } }

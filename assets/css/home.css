@@ -12,8 +12,11 @@
 .hero { position: relative; height: clamp(640px, min(56.25vw, 100svh), 1080px); /* 16:9 like Figma, capped to the screen so the scroll cue + dots stay visible */ overflow: hidden; color: var(--white); }
 .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* slideshow: stacked slides fade (timing in home.js, 5s like the live site) */
-.hero__img { opacity: 0; transition: opacity 500ms ease; }
+.hero__img { opacity: 0; transition: opacity 900ms ease; }
 .hero__img.is-on { opacity: 1; }
+/* the showing slide drifts in very slowly, so the hero never sits frozen */
+.motion .hero__img.is-on { animation: hero-drift 7s cubic-bezier(.25,.1,.25,1) both; }
+@keyframes hero-drift { from { scale: 1.06; } }
 /* --fx (per slide, in the HTML) keeps each slide's subject in view when narrow screens crop the sides;
    jets sit near the top of slide 1, so on screens wider than 16:9 it crops from the bottom to clear the nav */
 .hero__img { object-position: var(--fx, 50%) 50%; }
@@ -156,7 +159,6 @@
   .careers__body { font-size: 18px; }
   .svc--case { flex-basis: 300px; }
   body .svc--case h3 { font-size: 20px; }
-  .cases .services__stage > .arrow-btn { top: 30%; }
   .services__stage > .arrow-btn { width: 44px; height: 44px; }
   .services__stage > .arrow-btn img { width: 18px; height: 18px; }
   .services__stage > .arrow-btn--prev { left: 8px; }

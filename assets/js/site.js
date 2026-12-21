@@ -5,7 +5,7 @@
   // smooth scroll (Lenis) driven by GSAP's ticker so ScrollTrigger stays in sync
   let lenis = null;
   if (!reduce && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.1 });
+    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, anchors: true }); // damped: the page glides to a stop
     window.lenis = lenis;
     if (window.gsap && window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
@@ -48,11 +48,55 @@
   // back to top
   document.querySelectorAll('[data-totop]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo(0); }));
 
-  // reveal on scroll
-  const io = new IntersectionObserver(entries => entries.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-  }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+  /* ---------- reveals: content below the first screen rises in as it arrives, in reading order ----------
+     Picked by type, so every page behaves the same: the outermost heading, text, button, card or image of each block.
+     Whatever is on screen when the page opens is left alone (no loading moment). Sideways carousels reveal as one piece. */
+  // hand-placed data-reveal attributes from the old markup are replaced by the picks below
+  document.querySelectorAll('[data-reveal]').forEach(el => el.removeAttribute('data-reveal'));
+  if (!reduce) {
+    const UNIT = ':is(h1, h2, h3, h4, p, .btn, .more, img, video, picture, figure, blockquote, details, article, li, form, table, .card, .tile, .stat, '
+      + '.services__stage, .s-related__track, .clients__rows, .table-wrap, .pcard, .s-card, .svc, .work-card, .rcard, .post, .split-hero__text, .touch__box, .toc, .share, .art__sec, .c-pills)';
+    const SKIP = '.services__track > *, .s-related__track > *, .clients__rows *, .table-wrap *, .hero, .wa, [data-no-reveal]';
+    const main = document.querySelector('main') || document.body;
+    const units = [...main.querySelectorAll(UNIT)].filter(el => !el.closest(SKIP) && !el.parentElement.closest(UNIT));
+    const fold = innerHeight * 0.92;
+    const rise = (el, delay) => {
+      el.classList.add('is-in');
+      const o = { duration: 1100, delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' };
+      el.animate([{ opacity: 0, translate: '0 28px' }], o);
+      // photos settle from a slight zoom inside their frame; the section kicker's line draws in after its text
+      const img = el.matches('img, video') ? null : el.querySelector('.media img, .media video, :scope > img:first-child');
+      img?.animate([{ scale: 1.12 }], { ...o, duration: 1600 });
+      if (el.classList.contains('kicker')) try { el.animate([{ transform: 'scaleX(0)', transformOrigin: 'left' }, { transformOrigin: 'left' }], { ...o, delay: delay + 250, pseudoElement: '::after' }); } catch (e) {}
+    };
+    const io = new IntersectionObserver(entries => {
+      const hits = entries.filter(en => en.isIntersecting).map(en => en.target);
+      hits.sort((a, b) => { const r = a.getBoundingClientRect(), s = b.getBoundingClientRect(); return r.top - s.top || r.left - s.left; });
+      hits.forEach((el, i) => { io.unobserve(el); rise(el, Math.min(i, 6) * 90); }); // stagger what arrives together
+    }, { rootMargin: '0px 0px -10% 0px' });
+    units.forEach(el => {
+      if (el.getBoundingClientRect().top < fold && el.offsetParent) return; // already on screen: leave it
+      el.setAttribute('data-reveal', ''); io.observe(el);
+    });
+
+    // large photos drift a little slower than the page, so the layout has depth while you scroll
+    const drift = [...main.querySelectorAll('img')].filter(img => {
+      if (img.closest(SKIP + ', .svc, .s-card, .tile')) return false;
+      const box = img.parentElement, w = img.getBoundingClientRect().width;
+      return w > innerWidth * 0.4 && getComputedStyle(box).overflow !== 'visible' && Math.abs(box.offsetHeight - img.offsetHeight) < 4;
+    });
+    if (drift.length) {
+      drift.forEach(img => { img.style.scale = '1.1'; });
+      const move = () => drift.forEach(img => {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const p = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight + r.height); // -0.5 … 0.5 across the screen
+        img.style.translate = `0 ${(p * -r.height * 0.12).toFixed(1)}px`;
+      });
+      lenis ? lenis.on('scroll', move) : addEventListener('scroll', move, { passive: true });
+      move();
+    }
+  }
 
   // count-up numbers: <b data-count>500+</b>: counts from 0 to the number in the text, keeping any prefix/suffix
   const counters = new IntersectionObserver(entries => entries.forEach(en => {
@@ -98,7 +142,7 @@
   // page transition: an orange curtain sweeps up with a curved leading edge, shows the 86 mark and where you're
   // going, then lifts off the next page. The next page paints already covered (html.pt-in, set in <head>).
   const pt = document.querySelector('.pt');
-  if (pt && window.MOTION) {
+  if (pt && window.MOTION && window.PAGE_TRANSITION) {
     const html = document.documentElement, sheet = pt.querySelector('.pt__sheet'), ink = pt.querySelector('.pt__ink');
     const label = pt.querySelector('.pt__label > span'), mark = pt.querySelector('.pt__mark');
     const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
@@ -157,19 +201,26 @@
     // cursor labels for cards on every page (the homepage sets its own in the markup)
     const CARD_LABELS = { 'a.work-card, .rcard': 'View', '.card__link, .card__title a, .feat a': 'Read', '.s-card, .tile': 'Explore' };
     Object.entries(CARD_LABELS).forEach(([sel, text]) => document.querySelectorAll(sel).forEach(el => { el.dataset.cursor ||= text; }));
-    const xTo = gsap.quickTo(cur, 'x', { duration: 0.45, ease: 'power3' });
-    const yTo = gsap.quickTo(cur, 'y', { duration: 0.45, ease: 'power3' });
-    addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); });
+    document.documentElement.classList.add('has-cursor');
+    const xTo = gsap.quickTo(cur, 'x', { duration: 0.22, ease: 'power3' });
+    const yTo = gsap.quickTo(cur, 'y', { duration: 0.22, ease: 'power3' });
+    addEventListener('pointermove', (e) => { xTo(e.clientX); yTo(e.clientY); cur.classList.add('is-on'); });
+    document.documentElement.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
+    addEventListener('pointerdown', () => cur.classList.add('is-down'));
+    addEventListener('pointerup', () => cur.classList.remove('is-down'));
     document.addEventListener('pointerover', (e) => {
-      const t = e.target.closest('[data-cursor], a, button, summary, input');
+      const t = e.target.closest('[data-cursor], a, button, summary, label, select, .chip');
+      cur.classList.toggle('is-text', !!e.target.closest('input:not([type="submit"]), textarea, iframe')); // the native I-beam takes over
       cur.classList.toggle('is-label', !!t?.dataset?.cursor);
       cur.classList.toggle('is-hover', !!t && !t.dataset.cursor);
       if (t?.dataset?.cursor) label.textContent = t.dataset.cursor;
     });
+    // buttons lean toward the pointer
+    document.querySelectorAll('.btn, .arrow-btn, .nav__menu, .subscribe button').forEach(m => m.classList.add('magnetic'));
     document.querySelectorAll('.magnetic').forEach((m) => {
       const mx = gsap.quickTo(m, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
       const my = gsap.quickTo(m, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
-      m.addEventListener('pointermove', (e) => { const r = m.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * 0.35); my((e.clientY - r.top - r.height / 2) * 0.35); });
+      m.addEventListener('pointermove', (e) => { const r = m.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * 0.25); my((e.clientY - r.top - r.height / 2) * 0.25); });
       m.addEventListener('pointerleave', () => { mx(0); my(0); });
     });
   } else {
@@ -237,3 +288,21 @@ document.querySelectorAll('input[type="tel"]').forEach((input) => {
   const w = input.offsetWidth; input.placeholder = w > 300 ? 'Phone Number' : w > 200 ? 'Phone' : '';  // match the pill's text colour (light and dark forms)
 });
 
+// client logo rows (partials/clients.html): hovering eases the drift down to a quarter speed instead of stopping it
+document.querySelectorAll('.clients__rows').forEach((rows) => {
+  let raf, rate = 1;                                   // track the rate ourselves: updatePlaybackRate applies a frame late
+  const ease = (to) => {
+    cancelAnimationFrame(raf);
+    const anims = rows.getAnimations({ subtree: true });
+    let last = performance.now();
+    const step = (now = last) => {
+      rate += (to - rate) * (1 - Math.exp(-(now - last) / 150)); last = now;   // time-based, ~0.5s to settle
+      if (Math.abs(to - rate) < 0.01) rate = to;
+      anims.forEach((a) => a.updatePlaybackRate(rate));
+      if (rate !== to) raf = requestAnimationFrame(step);
+    };
+    step();
+  };
+  rows.addEventListener('mouseenter', () => ease(0.25));
+  rows.addEventListener('mouseleave', () => ease(1));
+});
