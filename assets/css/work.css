@@ -71,6 +71,7 @@
 .cs-hero h1 { font: 400 clamp(32px, 2.5vw, 48px)/1.364 var(--text); max-width: 601px; }
 .cs-hero--scrim::before { content: ""; position: absolute; inset: 0 0 auto; height: 320px; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,.6), transparent); pointer-events: none; }
 .cs-hero__scroll { font-size: 14px; width: fit-content; }
+@media (max-width: 767px) { .cs-hero { height: 100svh; min-height: 0; } } /* phones: the case study opens on a full screen */
 
 /* Figma: label at its own width, then a fixed 357px gap, body fills the rest */
 .cs-row { display: grid; grid-template-columns: auto 1fr; gap: 24px clamp(40px, 18.6vw, 357px); padding-inline: var(--gx); max-width: 1920px; width: 100%; margin: 0 auto; }
