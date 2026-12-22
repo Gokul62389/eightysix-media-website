@@ -94,12 +94,12 @@
 .careers__body { flex: 0 1 640px; display: flex; flex-direction: column; gap: 32px; font-size: 22px; line-height: 1.5; }
 .careers__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
 .careers .sec-title { flex: none; } /* never squeeze the label and heading */
-.careers .kicker { white-space: nowrap; }
+.careers .kicker { white-space: nowrap; color: var(--white); }
 @media (max-width: 1024px) { .careers { flex-direction: column; align-items: flex-start; gap: 32px; } .careers__body { flex-basis: auto; } }
-.careers__mail { font-size: 18px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.careers__mail { font-size: 18px; color: var(--white); text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; overflow-wrap: anywhere; }
 
 /* 5. contact */
-.contact, .insights { background: var(--char); color: var(--white); }
+.contact, .careers, .insights { background: var(--char); color: var(--white); }
 .contact { padding: var(--sec) var(--gx); }
 .contact__card { display: flex; align-items: center; gap: clamp(48px, 8.3vw, 159px); padding: 48px; border-radius: 30px; background: var(--ink); }
 .contact__img { flex: 0 0 auto; width: clamp(320px, 34.8vw, 668px); height: 820px; object-fit: cover; border-radius: 30px; }
